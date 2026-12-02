@@ -37,13 +37,15 @@ All pages share `assets/icharm-theme.css`, which mirrors the iCHARM platform and
 
 ## Data
 
-`data/cities.json` currently holds **placeholder values** (approximate monthly normals entered by hand). Replace them before any public release:
+`data/cities.json` holds 1991–2020 monthly normals from ERA5 reanalysis (2 m temperature and total precipitation), taken from the grid cell nearest each city. To rebuild it:
 
 ```bash
 pip install -r pipeline/requirements.txt
 python pipeline/download_era5.py            # needs a CDS account + ~/.cdsapirc; see the script's docstring
 python pipeline/build_city_normals.py pipeline/era5/era5_monthly_t2m_tp_1991_2020.nc
 ```
+
+Copernicus may return the download as a zip of two NetCDF files even though it keeps the `.nc` name (`file <path>` shows "Zip archive"). If so, unzip it and pass both files: `python pipeline/build_city_normals.py <unzipped dir>/*.nc`.
 
 The ERA5 file stays local (`*.nc` is git-ignored); only the small `data/cities.json` is committed and served to players.
 
