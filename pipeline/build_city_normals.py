@@ -73,8 +73,8 @@ def main():
     for c in cities:
         lat, lon = float(c["lat"]), float(c["lon"])
         cell = nearest(clim, lat, lon)
-        t = (cell["t2m"].values - 273.15).round(1)
-        p = (cell["tp"].values * 1000 * DAYS_IN_MONTH).round(0)
+        t = (cell["t2m"].values.astype("float64") - 273.15).round(1)
+        p = (cell["tp"].values.astype("float64") * 1000 * DAYS_IN_MONTH).round(0)
         rec = {
             "name": c["name"], "country": c["country"], "lat": lat, "lon": lon,
             "continent": c["continent"], "t": t.tolist(), "p": p.tolist(),
