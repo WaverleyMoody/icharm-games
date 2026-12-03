@@ -22,6 +22,11 @@ h1{font-weight:700;font-size:44px;line-height:1.05;margin:6px 0 0;text-wrap:bala
 .sw.dash{height:0;border-top:2px dashed var(--muted);background:none}
 #chart{width:100%;height:auto;display:block}
 #chart text{fill:var(--muted);font-family:var(--body);font-size:11px}
+#chart text.axt{font-size:12px;font-weight:600}
+@media (max-width:520px){#chart text{font-size:15px}#chart text.axt{font-size:14px}}
+.tip{position:relative;cursor:help;border-bottom:1px dotted var(--muted);outline:none}
+.tip::after{content:attr(data-tip);position:absolute;left:0;bottom:calc(100% + 8px);width:max-content;max-width:240px;padding:7px 10px;border-radius:var(--radius-sm);background:var(--surface-2);border:1px solid var(--line);color:var(--ink);font-size:12px;line-height:1.4;box-shadow:0 10px 24px rgba(0,0,0,.5);opacity:0;pointer-events:none;transform:translateY(4px);transition:opacity .15s,transform .15s;z-index:10}
+.tip:hover::after,.tip:focus::after{opacity:1;transform:none}
 .stats{display:flex;gap:20px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--muted)}
 .stats b{color:var(--ink);font-weight:600}
 .hints{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -104,9 +109,9 @@ footer{font-size:12px;color:var(--muted);max-width:65ch}
     </div>
     <svg id="chart" viewBox="0 0 640 310" role="img" aria-label="Climograph of the mystery city"></svg>
     <div class="stats">
-      <span>Annual mean <b id="sMean"></b></span>
-      <span>Seasonal range <b id="sRange"></b></span>
-      <span>Annual precipitation <b id="sPrec"></b></span>
+      <span><span class="tip" tabindex="0" data-tip="Average of the 12 monthly mean temperatures.">Annual mean</span> <b id="sMean"></b></span>
+      <span><span class="tip" tabindex="0" data-tip="Warmest month minus coldest month. Big ranges point inland or far from the equator.">Seasonal range</span> <b id="sRange"></b></span>
+      <span><span class="tip" tabindex="0" data-tip="Total rain plus melted snow for the year (the 12 bars added up).">Annual precipitation</span> <b id="sPrec"></b></span>
     </div>
   </section>
 
@@ -172,7 +177,7 @@ const stName=c=>c.state?STATES[c.state]:"";
 // A query matches a US state by name prefix ("cali") or exact postal code ("ca").
 const stateMatch=(c,q)=>!!c.state&&(norm(stName(c)).startsWith(q)||(q.length===2&&c.state.toLowerCase()===q));
 const CONTS=["North America","South America","Europe","Africa","Asia","Oceania"];
-const MAXG=6, MONTHS="JFMAMJJASOND".split("");
+const MAXG=6, MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const $=id=>document.getElementById(id);
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
@@ -206,7 +211,7 @@ function nice(step,v,up){return(up?Math.ceil(v/step):Math.floor(v/step))*step}
 
 function drawChart(){
   const tg=C[S.idx], ov=overlay!=null&&overlay!==S.idx?C[overlay]:null;
-  const W=640,H=310,L=46,R=50,Tp=28,B=30,iw=W-L-R,ih=H-Tp-B,bw=iw/12;
+  const W=640,H=310,L=60,R=64,Tp=28,B=30,iw=W-L-R,ih=H-Tp-B,bw=iw/12;
   const ts=[...tg.t,...(ov?ov.t:[])].map(T), ps=[...tg.p,...(ov?ov.p:[])].map(P);
   const tStep=units==="C"?10:20, pStep=units==="C"?(Math.max(...ps)>300?200:50):(Math.max(...ps)>12?8:2);
   let tMin=nice(tStep,Math.min(...ts,0),false),tMax=nice(tStep,Math.max(...ts),true);if(tMax===tMin)tMax+=tStep;
@@ -217,7 +222,8 @@ function drawChart(){
   for(let i=0;i<=nT;i++){const v=tMin+i*tStep,y=ty(v);s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="${v===0&&units==="C"||v===32&&units==="F"?1.5:1}"/><text x="${L-6}" y="${y+4}" text-anchor="end">${v}</text>`;}
   const nP=pMax/pStep;
   for(let i=0;i<=nP;i++){const v=i*pStep;s+=`<text x="${W-R+6}" y="${py(v)+4}">${v}</text>`}
-  s+=`<text x="${L-6}" y="10" text-anchor="end">${tU()}</text><text x="${W-R+6}" y="10">${pU()}</text>`;
+  s+=`<text class="axt" transform="translate(14,${Tp+ih/2}) rotate(-90)" text-anchor="middle" style="fill:var(--temp)">Temperature (${tU()})</text>`;
+  s+=`<text class="axt" transform="translate(${W-12},${Tp+ih/2}) rotate(90)" text-anchor="middle" style="fill:var(--precip)">Precipitation (${pU()})</text>`;
   tg.p.forEach((v,i)=>{const y=py(P(v));s+=`<rect x="${mx(i)-bw*0.32}" y="${y}" width="${bw*0.64}" height="${Tp+ih-y}" fill="var(--precip)" opacity=".85" rx="2"/>`});
   if(ov){ov.p.forEach((v,i)=>{const y=py(P(v));s+=`<rect x="${mx(i)-bw*0.32}" y="${y}" width="${bw*0.64}" height="${Tp+ih-y}" fill="none" stroke="var(--muted)" stroke-dasharray="3 2"/>`});
     s+=`<polyline points="${ov.t.map((v,i)=>mx(i)+","+ty(T(v))).join(" ")}" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 4"/>`;}
