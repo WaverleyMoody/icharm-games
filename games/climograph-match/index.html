@@ -33,6 +33,29 @@ header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;
 h1{font-weight:700;font-size:44px;line-height:1.05;margin:6px 0 0;text-wrap:balance}
 .sub{color:var(--muted);font-size:14px;margin-top:6px}
 .modes{display:flex;gap:6px;flex-wrap:wrap}
+.ghosticon{display:inline-flex;align-items:center;gap:6px;background:transparent}
+.ghosticon svg{width:16px;height:16px}
+/* Spotlight tour */
+#tour{position:fixed;inset:0;z-index:100}
+#tour[hidden]{display:none}
+.tour-dim{position:absolute;inset:0;width:100%;height:100%}
+.tour-dim>rect{fill:rgba(3,3,6,.74)}
+.tour-ring{position:absolute;border:2px solid var(--accent);border-radius:16px;box-shadow:0 0 0 4px rgba(143,147,255,.18);pointer-events:none}
+.tour-card{position:absolute;width:min(380px,calc(100vw - 24px));background:var(--surface-2);border:1px solid #33333f;border-radius:var(--radius);padding:18px 18px 14px;box-shadow:0 24px 60px rgba(0,0,0,.6);outline:none}
+.tour-step{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.tour-card h3{margin:4px 0 8px;font-size:20px;font-weight:700;letter-spacing:-.01em}
+#tourBody{font-size:14px;line-height:1.5;color:var(--muted)}
+#tourBody p{margin:0 0 8px}
+#tourBody ul{margin:0 0 8px;padding-left:18px}
+#tourBody b{color:var(--ink);font-weight:600}
+.tour-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.tour-btns{display:flex;gap:6px;margin-left:auto}
+.tour-skip{background:none;border:none;padding:4px 0;color:var(--muted);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.tour-skip:hover{color:var(--ink);background:none}
+.tour-ring{left:0;top:0;will-change:transform}
+.tour-card.moving{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion: no-preference){.tour-card{transition:opacity .18s ease}#tour{animation:tourIn .25s ease}}
+@keyframes tourIn{from{opacity:0}to{opacity:1}}
 .cardhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .label{font-size:17px;font-weight:600;letter-spacing:-.015em}
 .legend{display:flex;gap:14px;font-size:12px;color:var(--muted);flex-wrap:wrap;align-items:center}
@@ -136,6 +159,7 @@ footer{font-size:12px;color:var(--muted);max-width:65ch}
     <div class="modes">
       <button id="mDaily" class="on">Daily</button>
       <button id="mPractice">Practice</button>
+      <button id="howTo" class="ghosticon" aria-label="How to play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>How to play</button>
     </div>
   </header>
 
@@ -210,6 +234,19 @@ footer{font-size:12px;color:var(--muted);max-width:65ch}
   <footer><span id="srcnote"></span> Click a guess to overlay its climograph on the mystery city.</footer>
 </div>
 
+<div id="tour" hidden>
+  <svg class="tour-dim" aria-hidden="true"><defs><mask id="tourMask"><rect width="100%" height="100%" fill="#fff"/><g id="tourHoles"></g></mask></defs><rect width="100%" height="100%" mask="url(#tourMask)"/></svg>
+  <div id="tourRings"></div>
+  <div class="tour-card" id="tourCard" role="dialog" aria-modal="true" aria-labelledby="tourTitle" aria-describedby="tourBody" tabindex="-1">
+    <div class="tour-step" id="tourStep"></div>
+    <h3 id="tourTitle"></h3>
+    <div id="tourBody"></div>
+    <div class="tour-nav">
+      <button type="button" id="tourSkip" class="tour-skip">Skip! I know which way the wind blows</button>
+      <span class="tour-btns"><button type="button" id="tourBack">Back</button><button type="button" id="tourNext" class="primary">Next</button></span>
+    </div>
+  </div>
+</div>
 <script src="../../assets/vendor/d3-array.min.js"></script>
 <script src="../../assets/vendor/d3-geo.min.js"></script>
 <script>
@@ -500,6 +537,107 @@ function updateCardPreview(){if(S.done)cardBlob()}
   };
 })();
 
+// ---- Spotlight tour: dims the page and highlights the real parts of the game, one stop at a time ----
+const TOUR=[
+  {t:()=>[document.querySelector("header h1")],title:"Guess the city from its climate",
+   body:"<p>Each puzzle hides a real city. Your only clue is its <b>climograph</b>, a chart of its average weather through the year.</p><p>You have <b>6 guesses</b>. A new city appears every day, or play unlimited rounds in <b>Practice</b>.</p>"},
+  {t:()=>[$("chart").closest("section")],title:"Read the climograph",
+   body:"<p><b>Blue bars</b> are monthly rain and snow. The <b>coral line</b> is temperature.</p><ul><li>Warmest in July? Northern Hemisphere. Warmest in January? Southern.</li><li>A nearly flat line means the tropics.</li><li>Months with almost no rain point to a desert or a dry season.</li></ul>"},
+  {t:()=>[$("form").closest("section")],title:"Make a guess",
+   body:"<p>Type a city, country or continent, or press <b>Browse</b> to see them all.</p><p>Each guess shows how far away it is, an arrow pointing toward the mystery city, and a <b>closeness score</b>. 100% means you found it.</p>"},
+  {t:()=>[document.querySelector(".hints"),$("map").closest("section")],title:"Use your extra help",
+   body:"<p><b>Hints</b> unlock after guesses 2, 3 and 4.</p><p>Click any guess to lay its climograph over the mystery one and compare. Your guesses also land on the <b>globe</b>. Drag it to spin.</p>"}
+];
+let tourI=0, tourBack=null;
+const tourNarrow=()=>innerWidth<700;
+function startTour(){
+  tourBack=document.activeElement; tourI=0; spot=null;
+  $("tour").hidden=false; document.body.style.overflow="hidden";
+  showStop();
+}
+function endTour(){
+  cancelAnimationFrame(spotAnim);
+  $("tour").hidden=true; document.body.style.overflow="";
+  store.set("cm-tour-seen",true);
+  if(tourBack&&tourBack.focus)tourBack.focus();
+}
+let spot=null, spotAnim=0;   // spotlight rectangles currently drawn
+function tourRects(){
+  const pad=8;
+  return TOUR[tourI].t().filter(Boolean).map(e=>{const r=e.getBoundingClientRect();return{x:r.left+scrollX-pad,y:r.top+scrollY-pad,w:r.width+2*pad,h:r.height+2*pad}});
+}
+function drawSpot(pg){   // pg: rectangles in page coordinates; drawn relative to the current scroll
+  const rs=pg.map(r=>({x:r.x-scrollX,y:r.y-scrollY,w:r.w,h:r.h}));
+  $("tourHoles").innerHTML=rs.map(r=>`<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="16" fill="#000"/>`).join("");
+  $("tourRings").innerHTML=rs.map(r=>`<div class="tour-ring" style="transform:translate(${r.x}px,${r.y}px);width:${r.w}px;height:${r.h}px"></div>`).join("");
+}
+function placeCard(pg){
+  const rs=pg.map(r=>({x:r.x-scrollX,y:r.y-scrollY,w:r.w,h:r.h}));
+  // Card goes beside the spotlight where there is room: below, above, right, left, else docked at the bottom.
+  const c=$("tourCard"), cw=c.offsetWidth, ch=c.offsetHeight, gap=14, m=12, vw=innerWidth, vh=innerHeight;
+  const u={x:Math.min(...rs.map(r=>r.x)),y:Math.min(...rs.map(r=>r.y)),r:Math.max(...rs.map(r=>r.x+r.w)),b:Math.max(...rs.map(r=>r.y+r.h))};
+  const clampX=x=>Math.max(m,Math.min(vw-cw-m,x)), clampY=y=>Math.max(m,Math.min(vh-ch-m,y));
+  let x,y;
+  if(tourNarrow()){x=clampX((vw-cw)/2);y=vh-ch-m}
+  else if(u.b+gap+ch<=vh-m){x=clampX(u.x);y=u.b+gap}
+  else if(u.y-gap-ch>=m){x=clampX(u.x);y=u.y-gap-ch}
+  else if(u.r+gap+cw<=vw-m){x=u.r+gap;y=clampY(u.y)}
+  else if(u.x-gap-cw>=m){x=u.x-gap-cw;y=clampY(u.y)}
+  else{x=clampX((vw-cw)/2);y=vh-ch-m}
+  c.style.left=x+"px";c.style.top=y+"px";
+}
+function showStop(){
+  const st=TOUR[tourI], els=st.t().filter(Boolean), c=$("tourCard");
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  c.classList.add("moving");   // card fades out while the spotlight travels
+  // Scroll the highlighted part into view.
+  document.body.style.overflow="";
+  let top;
+  if(tourNarrow()){const nav=document.querySelector(".site-nav");top=els[0].getBoundingClientRect().top+scrollY-((nav?nav.offsetHeight:0)+16)}
+  else{const r=els[0].getBoundingClientRect();top=r.top+scrollY-(innerHeight-r.height)/2}
+  top=Math.max(0,Math.min(top,document.documentElement.scrollHeight-innerHeight));
+  scrollTo({top,behavior:reduce?"auto":"smooth"});
+  // Every frame, ease the spotlight from where it was toward the target's live position,
+  // so it rides along with the scrolling page instead of jumping.
+  cancelAnimationFrame(spotAnim);
+  const from=spot, t0=performance.now(), D=reduce?0:600;
+  const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2, lerp=(a,b,e)=>a+(b-a)*e;
+  let last=null, still=0;
+  const frame=now=>{
+    const live=tourRects(), k=D?Math.min(1,(now-t0)/D):1, e=ease(k);
+    const shown=from?live.map((r,i)=>{const f=from[Math.min(i,from.length-1)];return{x:lerp(f.x,r.x,e),y:lerp(f.y,r.y,e),w:lerp(f.w,r.w,e),h:lerp(f.h,r.h,e)}}):live;
+    drawSpot(shown);
+    const moved=last!==null&&Math.abs(scrollY-last)>.5;
+    still=moved||last===null?0:still+1; last=scrollY;
+    if(k<1||(still<3&&now-t0<1500)){spotAnim=requestAnimationFrame(frame);return}
+    spot=live; drawSpot(live);
+    $("tourStep").textContent=`${tourI+1} of ${TOUR.length}`;
+    $("tourTitle").textContent=st.title; $("tourBody").innerHTML=st.body;
+    $("tourBack").hidden=tourI===0;
+    $("tourNext").textContent=tourI===TOUR.length-1?"Let's play":"Next";
+    placeCard(live); c.classList.remove("moving"); c.focus({preventScroll:true});
+    document.body.style.overflow="hidden";
+  };
+  spotAnim=requestAnimationFrame(frame);
+}
+function placeTour(){if($("tour").hidden)return;spot=tourRects();drawSpot(spot);placeCard(spot)}
+$("howTo").onclick=startTour;
+$("tourSkip").onclick=endTour;
+$("tourBack").onclick=()=>{if(tourI>0){tourI--;showStop()}};
+$("tourNext").onclick=()=>{if(tourI<TOUR.length-1){tourI++;showStop()}else endTour()};
+addEventListener("resize",placeTour);
+$("tour").addEventListener("keydown",e=>{
+  if(e.key==="Escape"){e.preventDefault();endTour()}
+  else if(e.key==="ArrowRight"&&e.target.tagName!=="BUTTON")$("tourNext").click();
+  else if(e.key==="ArrowLeft"&&e.target.tagName!=="BUTTON")$("tourBack").click();
+  else if(e.key==="Tab"){ // keep keyboard focus inside the tour card
+    const f=[...$("tourCard").querySelectorAll("button")].filter(b=>!b.hidden);
+    if(!f.length)return; const first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&(document.activeElement===first||document.activeElement===$("tourCard"))){e.preventDefault();last.focus()}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+  }
+});
+
 function render(){
   $("sub").textContent=mode==="daily"?`iCHARM daily climate puzzle · #${dayNum}`:"Practice · unlimited random cities";
   $("mDaily").className=mode==="daily"?"on":"";$("mPractice").className=mode==="practice"?"on":"";
@@ -574,6 +712,7 @@ fetch(DATA_URL).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).th
   if(d.source==="placeholder")$("srcnote").textContent="Placeholder data: approximate monthly normals entered by hand. Run the data pipeline to replace them.";
   else $("srcnote").textContent="Data: "+d.source+".";
   setupOrder();load();
+  if(!store.get("cm-tour-seen"))setTimeout(()=>startTour(),500);
 }).catch(e=>{$("msg").textContent="Couldn't load city data ("+e.message+"). Serve the repo with a local web server, not by opening the file directly.";});
 </script>
 </body>
