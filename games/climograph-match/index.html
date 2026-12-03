@@ -3,7 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Climograph Match</title>
+<title>Climograph Match · iCHARM</title>
+<!-- Canonical address: change this one line if the game moves (e.g. onto the iCHARM site). Share links and the copied text use it. -->
+<link rel="canonical" href="https://waverleymoody.github.io/icharm-games/games/climograph-match/">
+<meta name="description" content="Guess the city from its climate. A daily climate puzzle from SDSU's Climate Informatics Lab.">
+<!-- Link preview shown when someone texts or posts the game link -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="iCHARM">
+<meta property="og:title" content="Climograph Match · iCHARM">
+<meta property="og:description" content="Guess the city from its climate. A new puzzle every day.">
+<meta property="og:url" content="https://waverleymoody.github.io/icharm-games/games/climograph-match/">
+<meta property="og:image" content="https://waverleymoody.github.io/icharm-games/assets/og-climograph-match.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/icharm-theme.css">
@@ -165,7 +178,10 @@ footer{font-size:12px;color:var(--muted);max-width:65ch}
       <h2 id="rTitle"></h2>
       <p id="rText"></p>
       <div class="actions">
-        <button class="primary" id="share">Copy result</button>
+        <button class="primary" id="shareImg" hidden>Share</button>
+        <button class="primary" id="copyImg">Copy result</button>
+        <button id="dlImg">Download image</button>
+        <button id="share">Copy text</button>
         <button id="next" hidden>Next random city</button>
         <span id="copied"></span>
       </div>
@@ -371,6 +387,7 @@ function spinTo(t){
 
 function drawResult(){
   const r=$("result");r.className="result"+(S.done?" show":"");
+  updateCardPreview();
   $("guess").disabled=$("go").disabled=S.done;
   $("next").hidden=mode!=="practice";
   if(!S.done)return;
@@ -381,6 +398,107 @@ function drawResult(){
   if(mode==="daily"){const st=store.get("cm-stats")||{};$("tally").innerHTML=`<span><b>${st.played||0}</b>Played</span><span><b>${st.played?Math.round(100*(st.wins||0)/st.played):0}%</b>Solved</span><span><b>${st.streak||0}</b>Streak</span><span><b>${st.best||0}</b>Best streak</span>`}
   else $("tally").innerHTML="";
 }
+
+// ---- Shareable result card (PNG). No city names and no climograph, so it never spoils the puzzle. ----
+const GAME_URL=(document.querySelector('link[rel="canonical"]')||{}).href||location.href.split(/[?#]/)[0];
+const SHORT_URL=GAME_URL.replace(/^https?:\/\//,"").replace(/\/$/,"");
+const cssVar=(n,d)=>getComputedStyle(document.documentElement).getPropertyValue(n).trim()||d;
+let cardKey=null, cardBlobP=null;
+function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
+async function drawCard(){
+  try{await Promise.all(["500","600","700"].map(w=>document.fonts.load(`${w} 40px Inter`)))}catch(e){}
+  const W=1080, cv=document.createElement("canvas"); cv.width=cv.height=W; const x=cv.getContext("2d");
+  const F=(w,z)=>`${w} ${z}px Inter, system-ui, -apple-system, sans-serif`;
+  const col={bg:cssVar("--bg","#050507"),surf:cssVar("--surface","#0d0d11"),surf2:cssVar("--surface-2","#14141a"),line:cssVar("--line","#23232b"),
+    ink:cssVar("--ink","#f5f5f7"),muted:cssVar("--muted","#a1a1ab"),accent:cssVar("--accent","#8f93ff"),
+    good:cssVar("--good","#5cc489"),warn:cssVar("--warn","#efb257"),bad:cssVar("--bad","#f0795c")};
+  const pc=p=>p===100?col.good:p>=85?col.warn:col.bad;
+  const tg=C[S.idx], n=S.guesses.length, L=110, R=W-110;
+  // background + panel
+  x.fillStyle=col.bg;x.fillRect(0,0,W,W);
+  const glow=x.createRadialGradient(W*.15,0,0,W*.15,0,W);glow.addColorStop(0,"rgba(91,95,232,.22)");glow.addColorStop(1,"rgba(91,95,232,0)");
+  x.fillStyle=glow;x.fillRect(0,0,W,W);
+  rr(x,50,50,W-100,W-100,40);x.fillStyle=col.surf;x.fill();x.lineWidth=2;x.strokeStyle=col.line;x.stroke();
+  // header: gradient wordmark | Games            Daily #N
+  x.textBaseline="alphabetic";x.font=F(700,54);
+  const wmW=x.measureText("iCHARM").width, gr=x.createLinearGradient(L,0,L+wmW,0);
+  gr.addColorStop(0,"#e8917a");gr.addColorStop(.5,"#86d494");gr.addColorStop(1,"#6aa9f0");
+  x.fillStyle=gr;x.fillText("iCHARM",L,160);
+  x.fillStyle=col.line;x.fillRect(L+wmW+24,120,2,48);
+  x.fillStyle=col.muted;x.font=F(500,34);x.fillText("Games",L+wmW+50,157);
+  x.textAlign="right";x.fillText(mode==="daily"?`Daily #${dayNum}`:"Practice round",R,157);x.textAlign="left";
+  // title + score
+  x.fillStyle=col.ink;x.font=F(700,78);x.fillText("Climograph Match",L,282);
+  x.font=F(700,56);
+  if(S.won){x.fillStyle=col.ink;x.fillText(`Solved in ${n}/${MAXG}`,L,372)}
+  else{x.fillStyle=col.muted;x.fillText(`X/${MAXG} · stumped`,L,372)}
+  if(mode==="daily"){const st=store.get("cm-stats")||{};x.textAlign="right";x.fillStyle=col.muted;x.font=F(500,30);
+    x.fillText(`Streak ${st.streak||0}  ·  Best ${st.best||0}`,R,368);x.textAlign="left"}
+  // guess rows: proximity bar, percent, direction arrow (no names)
+  const top=420, rh=64, gap=12, barX=L+70, pctX=R-110, barW=pctX-barX-130;
+  const arrow=new Path2D("m5 12 7-7 7 7M12 19V5");
+  for(let i=0;i<MAXG;i++){
+    const y=top+i*(rh+gap), g=S.guesses[i];
+    rr(x,L,y,R-L,rh,16);
+    if(g==null){x.strokeStyle=col.line;x.lineWidth=2;x.stroke();x.fillStyle="#3a3a46";x.font=F(600,28);x.fillText(String(i+1),L+28,y+43);continue}
+    x.fillStyle=col.surf2;x.fill();x.strokeStyle=g===S.idx?col.accent:col.line;x.lineWidth=2;x.stroke();
+    x.fillStyle=col.muted;x.font=F(600,28);x.fillText(String(i+1),L+28,y+43);
+    const p=prox(hav(C[g],tg));
+    rr(x,barX,y+rh/2-9,barW,18,9);x.fillStyle=col.line;x.fill();
+    rr(x,barX,y+rh/2-9,Math.max(18,barW*p/100),18,9);x.fillStyle=pc(p);x.fill();
+    x.fillStyle=col.ink;x.font=F(700,30);x.textAlign="right";x.fillText(p+"%",barX+barW+120,y+43);x.textAlign="left";
+    x.save();x.translate(R-52,y+rh/2);
+    if(g===S.idx){x.strokeStyle=x.fillStyle=col.accent;x.lineWidth=3.4;
+      [[17,0],[10,0],[3.4,1]].forEach(([r,f])=>{x.beginPath();x.arc(0,0,r,0,2*Math.PI);f?x.fill():x.stroke()})}
+    else{const k=Math.round(bearing(C[g],tg)/45)%8;x.rotate(k*Math.PI/4);x.scale(1.7,1.7);x.translate(-12,-12);
+      x.strokeStyle=col.ink;x.lineWidth=2.4;x.lineCap=x.lineJoin="round";x.stroke(arrow)}
+    x.restore();
+  }
+  // footer: where to play
+  x.fillStyle=col.ink;let fz=32;const play="Play at "+SHORT_URL;do{x.font=F(600,fz);if(x.measureText(play).width<=R-L)break}while(--fz>18);x.fillText(play,L,958);
+  x.fillStyle=col.muted;x.font=F(500,26);x.fillText("SDSU Climate Informatics Lab",L,998);
+  return new Promise(r=>cv.toBlob(r,"image/png"));
+}
+function cardBlob(){
+  const key=[mode,dayNum,S.idx,S.guesses.join(","),S.won].join("|");
+  if(key!==cardKey){cardKey=key;cardBlobP=drawCard()}
+  return cardBlobP;
+}
+const cardName=()=>mode==="daily"?`climograph-match-${dayNum}.png`:"climograph-match-practice.png";
+const shareMsg=()=>{const tag=mode==="daily"?` #${dayNum}`:" (practice)";
+  return (S.won?`I solved Climograph Match${tag} in ${S.guesses.length}/${MAXG}!`:`Climograph Match${tag} stumped me (X/${MAXG}).`)+" Can you guess the city from its climate?\n"+GAME_URL};
+// Render the card in the background as soon as the game ends, so Copy/Share/Download are instant.
+function updateCardPreview(){if(S.done)cardBlob()}
+(function(){
+  let canShareFiles=false;
+  try{canShareFiles=!!(navigator.canShare&&navigator.canShare({files:[new File(["x"],"t.png",{type:"image/png"})]}))}catch(e){}
+  $("shareImg").hidden=!canShareFiles;
+  $("shareImg").onclick=async()=>{
+    const b=await cardBlob(); if(!b)return;
+    try{await navigator.share({files:[new File([b],cardName(),{type:"image/png"})],text:shareMsg()})}
+    catch(e){if(e.name!=="AbortError")$("copied").textContent="Sharing didn't work here. Try Download image."}
+  };
+  // Copy result: puts the PNG card on the clipboard so pasting into Messages, Slack, etc. drops in the image.
+  // A plain-text version (with the game link) rides along for apps that can't take images.
+  const canCopyImg=!!(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write);
+  if(!canCopyImg)$("copyImg").hidden=true;
+  if(canShareFiles)$("copyImg").classList.remove("primary");   // phones: Share is the main button
+  $("copyImg").onclick=async()=>{
+    try{
+      // Promises go straight into ClipboardItem so Safari keeps the click "user-initiated".
+      await navigator.clipboard.write([new ClipboardItem({"image/png":cardBlob(),"text/plain":Promise.resolve(new Blob([shareMsg()],{type:"text/plain"}))})]);
+      $("copied").textContent="Copied. Paste it into a message.";
+    }catch(e){
+      try{await navigator.clipboard.write([new ClipboardItem({"image/png":cardBlob()})]);$("copied").textContent="Copied. Paste it into a message."}
+      catch(e2){$("copied").textContent="This browser blocked copying the image. Use Download image instead."}
+    }
+  };
+  $("dlImg").onclick=async()=>{
+    const b=await cardBlob(); if(!b)return;
+    const a=document.createElement("a"),u=URL.createObjectURL(b);a.href=u;a.download=cardName();document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),4000);$("copied").textContent="Image saved";
+  };
+})();
 
 function render(){
   $("sub").textContent=mode==="daily"?`iCHARM daily climate puzzle · #${dayNum}`:"Practice · unlimited random cities";
@@ -447,7 +565,7 @@ $("uF").onclick=()=>{units="F";render()};
 $("share").onclick=async()=>{
   const tg=C[S.idx];
   const line=S.guesses.map(g=>{const d=hav(C[g],tg);return proxEmoji(prox(d))+(g===S.idx?"🎯":ARROWS[Math.round(bearing(C[g],tg)/45)%8])}).join("\n");
-  const txt=`iCHARM Climograph Match ${mode==="daily"?"#"+dayNum:"(practice)"} ${S.won?S.guesses.length:"X"}/${MAXG}\n${line}`;
+  const txt=`iCHARM Climograph Match ${mode==="daily"?"#"+dayNum:"(practice)"} ${S.won?S.guesses.length:"X"}/${MAXG}\n${line}\n${GAME_URL}`;
   try{await navigator.clipboard.writeText(txt);$("copied").textContent="Copied to clipboard"}catch(e){$("copied").textContent="Copy is blocked here. Select the text below.";$("rText").textContent=txt}
 };
 const DATA_URL="../../data/cities.json";
