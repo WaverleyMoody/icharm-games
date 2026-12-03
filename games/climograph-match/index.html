@@ -13,7 +13,7 @@
 <meta property="og:title" content="Climograph Match · iCHARM">
 <meta property="og:description" content="Guess the city from its climate. A new puzzle every day.">
 <meta property="og:url" content="https://waverleymoody.github.io/icharm-games/games/climograph-match/">
-<meta property="og:image" content="https://waverleymoody.github.io/icharm-games/assets/og-climograph-match.png">
+<meta property="og:image" content="https://waverleymoody.github.io/icharm-games/assets/og-climograph-match-v2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -205,7 +205,6 @@ footer{font-size:12px;color:var(--muted);max-width:65ch}
         <button class="primary" id="shareImg" hidden>Share</button>
         <button class="primary" id="copyImg">Copy result</button>
         <button id="dlImg">Download image</button>
-        <button id="share">Copy text</button>
         <button id="next" hidden>Next random city</button>
         <span id="copied"></span>
       </div>
@@ -285,7 +284,7 @@ const dayNum=Math.floor((local-Date.UTC(2026,10,19))/864e5)+1;
 function setupOrder(){const r=mulberry(20261119);order=C.map((_,i)=>i);for(let i=order.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[order[i],order[j]]=[order[j],order[i]]}dailyIdx=order[((dayNum-1)%C.length+C.length)%C.length]}
 function hav(a,b){const R=6371,r=x=>x*Math.PI/180,dl=r(b.lat-a.lat),dn=r(b.lon-a.lon);const h=Math.sin(dl/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
 function bearing(a,b){const r=x=>x*Math.PI/180,y=Math.sin(r(b.lon-a.lon))*Math.cos(r(b.lat)),x=Math.cos(r(a.lat))*Math.sin(r(b.lat))-Math.sin(r(a.lat))*Math.cos(r(b.lat))*Math.cos(r(b.lon-a.lon));return(Math.atan2(y,x)*180/Math.PI+360)%360}
-const ARROWS=["⬆️","↗️","➡️","↘️","⬇️","↙️","⬅️","↖️"];   // used only in the copied text result
+const ARROWS=["⬆️","↗️","➡️","↘️","⬇️","↙️","⬅️","↖️"];   // used only in the shared text result
 const DIRS=["north","northeast","east","southeast","south","southwest","west","northwest"];
 // Line icons adapted from Lucide (ISC license), drawn in the current text color.
 const ICON_ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>';
@@ -502,33 +501,22 @@ function cardBlob(){
   return cardBlobP;
 }
 const cardName=()=>mode==="daily"?`climograph-match-${dayNum}.png`:"climograph-match-practice.png";
-const shareMsg=()=>{const tag=mode==="daily"?` #${dayNum}`:" (practice)";
-  return (S.won?`I solved Climograph Match${tag} in ${S.guesses.length}/${MAXG}!`:`Climograph Match${tag} stumped me (X/${MAXG}).`)+" Can you guess the city from its climate?\n"+GAME_URL};
 // Render the card in the background as soon as the game ends, so Copy/Share/Download are instant.
 function updateCardPreview(){if(S.done)cardBlob()}
 (function(){
-  let canShareFiles=false;
-  try{canShareFiles=!!(navigator.canShare&&navigator.canShare({files:[new File(["x"],"t.png",{type:"image/png"})]}))}catch(e){}
-  $("shareImg").hidden=!canShareFiles;
+  // Share / Copy result send the emoji summary followed by the game link.
+  // Messaging apps turn the link into the iCHARM preview card, and tapping it opens the game.
+  const canShare=!!navigator.share;
+  $("shareImg").hidden=!canShare;
+  if(canShare)$("copyImg").classList.remove("primary");   // where a share sheet exists, Share is the main button
   $("shareImg").onclick=async()=>{
-    const b=await cardBlob(); if(!b)return;
-    try{await navigator.share({files:[new File([b],cardName(),{type:"image/png"})],text:shareMsg()})}
-    catch(e){if(e.name!=="AbortError")$("copied").textContent="Sharing didn't work here. Try Download image."}
+    try{await navigator.share({text:shareText()})}
+    catch(e){if(e.name!=="AbortError")$("copied").textContent="Sharing didn't work here. Try Copy result."}
   };
-  // Copy result: puts the PNG card on the clipboard so pasting into Messages, Slack, etc. drops in the image.
-  // A plain-text version (with the game link) rides along for apps that can't take images.
-  const canCopyImg=!!(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write);
-  if(!canCopyImg)$("copyImg").hidden=true;
-  if(canShareFiles)$("copyImg").classList.remove("primary");   // phones: Share is the main button
   $("copyImg").onclick=async()=>{
-    try{
-      // Promises go straight into ClipboardItem so Safari keeps the click "user-initiated".
-      await navigator.clipboard.write([new ClipboardItem({"image/png":cardBlob(),"text/plain":Promise.resolve(new Blob([shareMsg()],{type:"text/plain"}))})]);
-      $("copied").textContent="Copied. Paste it into a message.";
-    }catch(e){
-      try{await navigator.clipboard.write([new ClipboardItem({"image/png":cardBlob()})]);$("copied").textContent="Copied. Paste it into a message."}
-      catch(e2){$("copied").textContent="This browser blocked copying the image. Use Download image instead."}
-    }
+    const txt=shareText();
+    try{await navigator.clipboard.writeText(txt);$("copied").textContent="Copied. Paste it into a message."}
+    catch(e){$("copied").textContent="Copy is blocked here. Select the text below.";$("rText").textContent=txt}
   };
   $("dlImg").onclick=async()=>{
     const b=await cardBlob(); if(!b)return;
@@ -700,12 +688,11 @@ $("mPractice").onclick=()=>{mode="practice";load()};
 $("next").onclick=()=>load();
 $("uC").onclick=()=>{units="C";render()};
 $("uF").onclick=()=>{units="F";render()};
-$("share").onclick=async()=>{
+function shareText(){
   const tg=C[S.idx];
   const line=S.guesses.map(g=>{const d=hav(C[g],tg);return proxEmoji(prox(d))+(g===S.idx?"🎯":ARROWS[Math.round(bearing(C[g],tg)/45)%8])}).join("\n");
-  const txt=`iCHARM Climograph Match ${mode==="daily"?"#"+dayNum:"(practice)"} ${S.won?S.guesses.length:"X"}/${MAXG}\n${line}\n${GAME_URL}`;
-  try{await navigator.clipboard.writeText(txt);$("copied").textContent="Copied to clipboard"}catch(e){$("copied").textContent="Copy is blocked here. Select the text below.";$("rText").textContent=txt}
-};
+  return `iCHARM Climograph Match ${mode==="daily"?"#"+dayNum:"(practice)"} ${S.won?S.guesses.length:"X"}/${MAXG}\n${line}\n${GAME_URL}`;
+}
 const DATA_URL="../../data/cities.json";
 fetch(DATA_URL).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
   C=d.cities.map(c=>({...c,cont:c.continent,k:koppen(c)}));
