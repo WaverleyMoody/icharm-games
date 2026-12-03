@@ -59,7 +59,20 @@ h1{font-weight:700;font-size:44px;line-height:1.05;margin:6px 0 0;text-wrap:bala
 .row.empty{cursor:default;color:#3a3a46;min-height:42px;background:transparent}
 .row .n{color:var(--muted);font-weight:600}
 .row .num{text-align:right}
-.row .arr{font-size:18px;text-align:center}
+.row .arr{display:flex;justify-content:center;align-items:center}
+.row .arr svg{width:20px;height:20px;display:block;transform:rotate(var(--rot,0deg))}
+.row .arr.hit{color:var(--accent)}
+.row .arr.hit svg{width:22px;height:22px}
+#browse{display:inline-flex;align-items:center;gap:4px}
+#browse .chev{width:15px;height:15px;transition:transform .2s}
+#browse[aria-expanded="true"] .chev{transform:rotate(180deg)}
+@media (prefers-reduced-motion: no-preference){
+  .row .arr.new svg{animation:spinIn .55s cubic-bezier(.3,1.4,.5,1) both}
+  .row .arr.hit.new svg{animation:popIn .45s cubic-bezier(.3,1.6,.5,1) both}
+}
+@media (prefers-reduced-motion: reduce){#browse .chev{transition:none}}
+@keyframes spinIn{from{transform:rotate(0deg)}to{transform:rotate(var(--rot,0deg))}}
+@keyframes popIn{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
 .pill{font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;text-align:center;color:#0a0a0c}
 .result{display:none;flex-direction:column;gap:10px}
 .result.show{display:flex}
@@ -142,7 +155,7 @@ footer{font-size:12px;color:var(--muted);max-width:65ch}
   <section class="card" style="display:flex;flex-direction:column;gap:10px">
     <form class="guessbox" id="form" autocomplete="off">
       <input id="guess" type="text" placeholder="Search a city, state, country or continent…" aria-label="City guess" aria-autocomplete="list" aria-controls="sugg">
-      <button type="button" id="browse" aria-label="Browse all cities">Browse ▾</button>
+      <button type="button" id="browse" aria-label="Browse all cities" aria-expanded="false">Browse <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       <button class="primary" type="submit" id="go" style="width:82px">Guess</button>
       <ul id="sugg" role="listbox"></ul>
     </form>
@@ -219,7 +232,12 @@ const dayNum=Math.floor((local-Date.UTC(2026,10,19))/864e5)+1;
 function setupOrder(){const r=mulberry(20261119);order=C.map((_,i)=>i);for(let i=order.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[order[i],order[j]]=[order[j],order[i]]}dailyIdx=order[((dayNum-1)%C.length+C.length)%C.length]}
 function hav(a,b){const R=6371,r=x=>x*Math.PI/180,dl=r(b.lat-a.lat),dn=r(b.lon-a.lon);const h=Math.sin(dl/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
 function bearing(a,b){const r=x=>x*Math.PI/180,y=Math.sin(r(b.lon-a.lon))*Math.cos(r(b.lat)),x=Math.cos(r(a.lat))*Math.sin(r(b.lat))-Math.sin(r(a.lat))*Math.cos(r(b.lat))*Math.cos(r(b.lon-a.lon));return(Math.atan2(y,x)*180/Math.PI+360)%360}
-const ARROWS=["⬆️","↗️","➡️","↘️","⬇️","↙️","⬅️","↖️"];
+const ARROWS=["⬆️","↗️","➡️","↘️","⬇️","↙️","⬅️","↖️"];   // used only in the copied text result
+const DIRS=["north","northeast","east","southeast","south","southwest","west","northwest"];
+// Line icons adapted from Lucide (ISC license), drawn in the current text color.
+const ICON_ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>';
+const ICON_TARGET='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>';
+let rowsShown=0;   // number of guess rows already on screen, so only a new row animates
 const prox=d=>Math.max(0,Math.round(100*(1-d/20015)));
 const proxColor=p=>p===100?"var(--good)":p>=85?"var(--warn)":"var(--bad)";
 const proxEmoji=p=>p===100?"🟩":p>=85?"🟨":p>=60?"🟧":"🟥";
@@ -274,15 +292,20 @@ function drawHints(){
   H.forEach(([u,lab,val],i)=>{const el=$("h"+(i+1)),open=n>=u;el.className="hint"+(open?" open":"");el.innerHTML=`<small>${lab}</small>${open?val:"Unlocks after guess "+u}`});
 }
 
+function arrCell(c,tg,hit,isNew){
+  if(hit)return`<span class="arr hit${isNew?" new":""}" role="img" aria-label="Correct">${ICON_TARGET}</span>`;
+  const k=Math.round(bearing(c,tg)/45)%8;
+  return`<span class="arr${isNew?" new":""}" role="img" aria-label="Target is ${DIRS[k]}" style="--rot:${k*45}deg">${ICON_ARROW}</span>`;
+}
 function drawRows(){
   const tg=C[S.idx];let h="";
   for(let i=0;i<MAXG;i++){
     const g=S.guesses[i];
     if(g==null){h+=`<div class="row empty"><span class="n">${i+1}</span></div>`;continue}
     const c=C[g],d=hav(c,tg),p=prox(d),hit=g===S.idx;
-    h+=`<div class="row${overlay===g?" sel":""}" data-g="${g}" tabindex="0" role="button" aria-label="Overlay ${c.name}"><span class="n">${i+1}</span><span>${c.name}<span style="color:var(--muted);font-size:12px"> · ${c.country}</span></span><span class="num">${hit?"—":(units==="C"?Math.round(d).toLocaleString()+" km":Math.round(d*0.621371).toLocaleString()+" mi")}</span><span class="arr">${hit?"🎯":ARROWS[Math.round(bearing(c,tg)/45)%8]}</span><span class="pill" style="background:${proxColor(p)}">${p}%</span></div>`;
+    h+=`<div class="row${overlay===g?" sel":""}" data-g="${g}" tabindex="0" role="button" aria-label="Overlay ${c.name}"><span class="n">${i+1}</span><span>${c.name}<span style="color:var(--muted);font-size:12px"> · ${c.country}</span></span><span class="num">${hit?"—":(units==="C"?Math.round(d).toLocaleString()+" km":Math.round(d*0.621371).toLocaleString()+" mi")}</span>${arrCell(c,tg,hit,i>=rowsShown&&i===S.guesses.length-1)}<span class="pill" style="background:${proxColor(p)}">${p}%</span></div>`;
   }
-  $("rows").innerHTML=h;
+  $("rows").innerHTML=h;rowsShown=S.guesses.length;
   document.querySelectorAll(".row[data-g]").forEach(r=>{const f=()=>{overlay=+r.dataset.g;drawChart();drawRows()};r.onclick=f;r.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}}});
 }
 
@@ -399,11 +422,11 @@ function showSugg(){
     if(c.country!==lastK){h+=`<li class="hdr">${c.country}</li>`;lastK=c.country;lastS=""}
     if(c.state&&c.state!==lastS){h+=`<li class="hdr state">${stName(c)}</li>`;lastS=c.state}
     h+=`<li role="option" class="opt${c.state?" instate":""}" aria-selected="${k===sel}" data-i="${i}" data-k="${k}">${c.name}${c.state&&c.state!=="DC"?`<span class="st">, ${c.state}</span>`:""}</li>`});
-  u.innerHTML=h;u.style.display="block";
+  u.innerHTML=h;u.style.display="block";$("browse").setAttribute("aria-expanded","true");
   u.querySelectorAll("li.opt").forEach(li=>li.onmousedown=e=>{e.preventDefault();submit(C[+li.dataset.i].name)});
 }
 function toggleBrowse(){if($("sugg").style.display==="block")hideSugg();else{showSugg();$("guess").focus()}}
-function hideSugg(){$("sugg").style.display="none";matches=[]}
+function hideSugg(){$("sugg").style.display="none";matches=[];$("browse").setAttribute("aria-expanded","false")}
 $("guess").addEventListener("input",showSugg);
 $("guess").addEventListener("focus",showSugg);
 $("browse").addEventListener("mousedown",e=>{e.preventDefault();toggleBrowse()});
