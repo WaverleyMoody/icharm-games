@@ -71,10 +71,10 @@ h1{font-weight:700;font-size:44px;line-height:1.05;margin:6px 0 0;text-wrap:bala
 .tip:hover::after,.tip:focus::after{opacity:1;transform:none}
 .stats{display:flex;gap:20px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--muted)}
 .stats b{color:var(--ink);font-weight:600}
-.hints{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .hint{border:1px dashed #2f2f3a;border-radius:var(--radius-sm);padding:10px 12px;font-size:13px;color:var(--muted);min-height:58px;background:rgba(13,13,17,.6)}
 .hint.open{border-style:solid;border-color:var(--accent);color:var(--ink);background:var(--surface)}
 .hint small{display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:2px}
+.hint .tip::after{font-weight:400;text-transform:none;letter-spacing:normal}
 .guessbox{position:relative;display:flex;gap:8px}
 #guess{flex:1;padding:11px 14px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface-2);color:var(--ink);min-width:0}
 #guess::placeholder{color:#6e6e79}
@@ -138,7 +138,6 @@ footer{font-size:12px;color:var(--muted);max-width:65ch}
   .site-nav{padding:12px 14px;gap:12px}
   .site-nav .section{display:none}
   h1{font-size:34px}
-  .hints{grid-template-columns:1fr}
   .row{grid-template-columns:22px 1fr 70px 30px 52px;font-size:13px;padding:8px}
 }
 @media (prefers-reduced-motion: no-preference){ .row{transition:border-color .15s} }
@@ -183,10 +182,8 @@ footer{font-size:12px;color:var(--muted);max-width:65ch}
     </div>
   </section>
 
-  <section class="hints" aria-label="Hints">
-    <div class="hint" id="h1"><small>Köppen class</small>Unlocks after guess 2</div>
-    <div class="hint" id="h2"><small>Hemisphere</small>Unlocks after guess 3</div>
-    <div class="hint" id="h3"><small>Continent</small>Unlocks after guess 4</div>
+  <section aria-label="Hint">
+    <div class="hint" id="hint"><small><span class="tip" tabindex="0" data-tip="Climate type based on monthly temperature and precipitation. First letter: A tropical, B dry, C mild, D continental, E polar.">Köppen class</span></small>Unlocks after guess 2</div>
   </section>
 
   <section class="card" style="display:flex;flex-direction:column;gap:10px">
@@ -338,10 +335,10 @@ function drawChart(){
   $("sPrec").textContent=units==="C"?Math.round(tot)+" mm":P(tot).toFixed(1)+" in";
 }
 
-function drawHints(){
-  const tg=C[S.idx],n=S.done?99:S.guesses.length;
-  const H=[[2,"Köppen class",tg.k+" · "+KOPPEN[tg.k]],[3,"Hemisphere",(tg.lat>=0?"Northern":"Southern")+" Hemisphere"],[4,"Continent",tg.cont]];
-  H.forEach(([u,lab,val],i)=>{const el=$("h"+(i+1)),open=n>=u;el.className="hint"+(open?" open":"");el.innerHTML=`<small>${lab}</small>${open?val:"Unlocks after guess "+u}`});
+function drawHint(){
+  const tg=C[S.idx],open=S.done||S.guesses.length>=2,el=$("hint");
+  el.className="hint"+(open?" open":"");
+  el.innerHTML=`<small><span class="tip" tabindex="0" data-tip="Climate type based on monthly temperature and precipitation. First letter: A tropical, B dry, C mild, D continental, E polar.">Köppen class</span></small>${open?tg.k+" · "+KOPPEN[tg.k]:"Unlocks after guess 2"}`;
 }
 
 function arrCell(c,tg,hit,isNew){
@@ -533,8 +530,8 @@ const TOUR=[
    body:"<p><b>Blue bars</b> are monthly rain and snow. The <b>coral line</b> is temperature.</p><ul><li>Warmest in July? Northern Hemisphere. Warmest in January? Southern.</li><li>A nearly flat line means the tropics.</li><li>Months with almost no rain point to a desert or a dry season.</li></ul>"},
   {t:()=>[$("form").closest("section")],title:"Make a guess",
    body:"<p>Type a city, country or continent, or press <b>Browse</b> to see them all.</p><p>Each guess shows how far away it is, an arrow pointing toward the mystery city, and a <b>closeness score</b>. 100% means you found it.</p>"},
-  {t:()=>[document.querySelector(".hints"),$("map").closest("section")],title:"Use your extra help",
-   body:"<p><b>Hints</b> unlock after guesses 2, 3 and 4.</p><p>Click any guess to lay its climograph over the mystery one and compare. Your guesses also land on the <b>globe</b>. Drag it to spin.</p>"}
+  {t:()=>[$("hint"),$("map").closest("section")],title:"Use your extra help",
+   body:"<p>The <b>Köppen class</b>, a standard climate category, unlocks as a hint after guess 2.</p><p>Click any guess to lay its climograph over the mystery one and compare. Your guesses also land on the <b>globe</b>. Drag it to spin.</p>"}
 ];
 let tourI=0, tourBack=null;
 const tourNarrow=()=>innerWidth<700;
@@ -630,7 +627,7 @@ function render(){
   $("sub").textContent=mode==="daily"?`iCHARM daily climate puzzle · #${dayNum}`:"Practice · unlimited random cities";
   $("mDaily").className=mode==="daily"?"on":"";$("mPractice").className=mode==="practice"?"on":"";
   $("uC").className=units==="C"?"on":"";$("uF").className=units==="F"?"on":"";
-  drawChart();drawHints();drawRows();drawMap();drawResult();
+  drawChart();drawHint();drawRows();drawMap();drawResult();
 }
 
 function finish(won){
