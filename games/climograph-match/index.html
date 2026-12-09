@@ -278,7 +278,16 @@ function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1
 let order=[],dailyIdx=0;
 const now=new Date(), local=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
 const dayNum=Math.floor((local-Date.UTC(2026,10,19))/864e5)+1;
-function setupOrder(){const r=mulberry(20261119);order=C.map((_,i)=>i);for(let i=order.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[order[i],order[j]]=[order[j],order[i]]}dailyIdx=order[((dayNum-1)%C.length+C.length)%C.length]}
+// The first 200 cities keep their original order through day LOCKED, so adding cities never changes a puzzle already played.
+// Cities added later go at the END of cities.csv and are shuffled into the days after that.
+const ORIGINAL=200, LOCKED=22;
+function shuffle(a,seed){const r=mulberry(seed);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function setupOrder(){
+  const all=C.map((_,i)=>i);
+  order=shuffle(all.slice(0,ORIGINAL),20261119);
+  if(C.length>ORIGINAL)order=[...order.slice(0,LOCKED),...shuffle([...order.slice(LOCKED),...all.slice(ORIGINAL)],20261211)];
+  dailyIdx=order[((dayNum-1)%C.length+C.length)%C.length];
+}
 function hav(a,b){const R=6371,r=x=>x*Math.PI/180,dl=r(b.lat-a.lat),dn=r(b.lon-a.lon);const h=Math.sin(dl/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
 function bearing(a,b){const r=x=>x*Math.PI/180,y=Math.sin(r(b.lon-a.lon))*Math.cos(r(b.lat)),x=Math.cos(r(a.lat))*Math.sin(r(b.lat))-Math.sin(r(a.lat))*Math.cos(r(b.lat))*Math.cos(r(b.lon-a.lon));return(Math.atan2(y,x)*180/Math.PI+360)%360}
 const ARROWS=["⬆️","↗️","➡️","↘️","⬇️","↙️","⬅️","↖️"];   // used only in the shared text result
@@ -655,7 +664,11 @@ function showSugg(){
   // Empty box: browse everything. Otherwise match city, country or continent.
   matches=C.map((c,i)=>i).filter(i=>!S.guesses.includes(i)).filter(i=>!q||norm(C[i].name).includes(q)||norm(C[i].country).includes(q)||norm(C[i].cont).startsWith(q)||stateMatch(C[i],q));
   matches.sort((a,b)=>CONTS.indexOf(C[a].cont)-CONTS.indexOf(C[b].cont)||C[a].country.localeCompare(C[b].country)||stName(C[a]).localeCompare(stName(C[b]))||C[a].name.localeCompare(C[b].name));
-  sel=0;const u=$("sugg");
+  // A full city name wins over partial matches (Jackson vs Jacksonville). Exact accents win first (San Jose, CA vs San José, Costa Rica).
+  const raw=$("guess").value.trim().toLowerCase();
+  sel=matches.findIndex(i=>C[i].name.toLowerCase()===raw);
+  if(sel<0)sel=Math.max(0,matches.findIndex(i=>norm(C[i].name)===q));
+  const u=$("sugg");
   if(!matches.length){u.innerHTML=`<li class="hdr">No matching city. Try a state, country or continent.</li>`;u.style.display="block";return}
   let h="",lastC="",lastK="",lastS="";
   matches.forEach((i,k)=>{const c=C[i];
@@ -663,7 +676,7 @@ function showSugg(){
     if(c.country!==lastK){h+=`<li class="hdr">${c.country}</li>`;lastK=c.country;lastS=""}
     if(c.state&&c.state!==lastS){h+=`<li class="hdr state">${stName(c)}</li>`;lastS=c.state}
     h+=`<li role="option" class="opt${c.state?" instate":""}" aria-selected="${k===sel}" data-i="${i}" data-k="${k}">${c.name}${c.state&&c.state!=="DC"?`<span class="st">, ${c.state}</span>`:""}</li>`});
-  u.innerHTML=h;u.style.display="block";$("browse").setAttribute("aria-expanded","true");
+  u.innerHTML=h;u.style.display="block";u.scrollTop=0;if(sel>0){const o=u.querySelector(`li.opt[data-k="${sel}"]`);u.scrollTop=o.offsetTop-u.clientHeight/2}$("browse").setAttribute("aria-expanded","true");
   u.querySelectorAll("li.opt").forEach(li=>li.onmousedown=e=>{e.preventDefault();submit(C[+li.dataset.i].name)});
 }
 function toggleBrowse(){if($("sugg").style.display==="block")hideSugg();else{showSugg();$("guess").focus()}}

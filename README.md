@@ -26,7 +26,7 @@ index.html                    Landing page listing the games
 assets/icharm-theme.css       Shared iCHARM look (tokens, nav, buttons, cards); every page links it
 games/<game>/index.html       One page per game; links the shared theme, adds game-specific CSS
 data/cities.json              Shared city list + monthly climate normals
-pipeline/cities.csv           The 200 cities (name, country, lat, lon, continent)
+pipeline/cities.csv           The 391 cities (name, country, lat, lon, continent, state); add new ones at the end
 pipeline/download_era5.py     Downloads the ERA5 monthly t2m + tp file from Copernicus
 pipeline/build_city_normals.py  Rebuilds data/cities.json from ERA5
 ```
@@ -37,7 +37,7 @@ All pages share `assets/icharm-theme.css`, which mirrors the iCHARM platform and
 
 ## Data
 
-`data/cities.json` holds 1991–2020 monthly normals from ERA5 reanalysis (2 m temperature and total precipitation), taken from the grid cell nearest each city. To rebuild it:
+`data/cities.json` holds 1991–2020 monthly normals from ERA5 reanalysis (2 m temperature and total precipitation), taken from the grid cell nearest each city. The one exception is San Jose, CA, which uses a neighboring cell because the nearest one is toward the wetter Santa Cruz Mountains (see `GRID_OVERRIDES` in the build script). To rebuild it:
 
 ```bash
 pip install -r pipeline/requirements.txt

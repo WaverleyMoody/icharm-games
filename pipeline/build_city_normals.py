@@ -28,6 +28,13 @@ import xarray as xr
 ROOT = Path(__file__).resolve().parent.parent
 CITIES_CSV = ROOT / "pipeline" / "cities.csv"
 OUT_JSON = ROOT / "data" / "cities.json"
+# Cities whose nearest grid point misrepresents them: (name, country) -> (lat, lon) of the point to use instead.
+# The map and distances still use the city's real coordinates from cities.csv.
+GRID_OVERRIDES = {
+    # Nearest point (37.25, -122.0) is toward the Santa Cruz Mountains and far too wet;
+    # this one is at the south end of San Francisco Bay.
+    ("San Jose", "USA"): (37.5, -122.0),
+}
 DAYS_IN_MONTH = np.array([31, 28.25, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31])
 
 
@@ -72,7 +79,7 @@ def main():
     out = []
     for c in cities:
         lat, lon = float(c["lat"]), float(c["lon"])
-        cell = nearest(clim, lat, lon)
+        cell = nearest(clim, *GRID_OVERRIDES.get((c["name"], c["country"]), (lat, lon)))
         t = (cell["t2m"].values.astype("float64") - 273.15).round(1)
         p = (cell["tp"].values.astype("float64") * 1000 * DAYS_IN_MONTH).round(0)
         rec = {
