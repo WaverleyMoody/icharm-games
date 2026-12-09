@@ -222,7 +222,7 @@ footer{font-size:12px;color:var(--muted);max-width:65ch}
       <defs><radialGradient id="seaG" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="var(--sea-hi)"/><stop offset="1" stop-color="var(--sea)"/></radialGradient></defs>
       <g id="mapG"></g>
     </svg>
-    <p class="mapnote" id="mapNote">Numbers mark guess order</p>
+    <p class="mapnote" id="mapNote">Drag to spin</p>
   </section>
   </aside>
   </div>
@@ -375,7 +375,7 @@ function drawMap(){
   svg.classList.toggle("globe",g); svg.tabIndex=g?0:-1;
   $("vGlobe").className=g?"on":"";$("vFlat").className=g?"":"on";
   $("recenter").hidden=!g;
-  $("mapNote").textContent=g?"Numbers mark guess order · drag to spin":"Numbers mark guess order";
+  $("mapNote").textContent=g?"Drag to spin":"Numbers mark guess order";
   const f=S.done?S.idx:(S.guesses.length?S.guesses[S.guesses.length-1]:null);
   if(f!==mapFocus){mapFocus=f;if(g){spinTo(rotFor(f));return}}
   paint();
