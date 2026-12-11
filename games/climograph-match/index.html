@@ -131,6 +131,16 @@ button.mini{padding:3px 9px;font-size:12px}
 .tally{display:flex;gap:22px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
 .tally b{display:block;font-size:26px;font-weight:700;letter-spacing:-.02em;color:var(--ink);line-height:1.1}
 footer{font-size:12px;color:var(--muted);max-width:65ch}
+/* Guess distribution + next-daily countdown (result panel, daily mode) */
+.dist{display:flex;flex-direction:column;gap:4px;max-width:420px}
+.dist h3{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:4px 0 4px}
+.dist .dr{display:grid;grid-template-columns:14px 1fr;gap:8px;align-items:center;font-size:12px;color:var(--muted);font-weight:600}
+.dist .bar{background:var(--muted-bg);color:var(--ink);border-radius:4px;padding:2px 8px;text-align:right;min-width:26px;font-size:12px;font-weight:600;box-sizing:border-box}
+.dist .dr.today .bar{background:var(--primary);color:var(--primary-ink)}
+.dist .note{font-size:11px;color:var(--muted);font-weight:400;margin-top:2px}
+.nextdaily{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nextdaily b{color:var(--ink);font-weight:600;font-size:15px}
+.nextdaily:empty{display:none}
 .unit{display:flex;gap:4px}
 .unit button{padding:3px 9px;font-size:12px}
 @media (max-width:520px){
@@ -209,6 +219,8 @@ footer{font-size:12px;color:var(--muted);max-width:65ch}
         <span id="copied"></span>
       </div>
       <div class="tally" id="tally"></div>
+      <div class="dist" id="dist" aria-label="Guess distribution"></div>
+      <div class="nextdaily" id="nextDaily" aria-live="off"></div>
     </div>
   </section>
 
@@ -452,8 +464,39 @@ function drawResult(){
   $("rTitle").textContent=S.won?`${tg.name} in ${S.guesses.length}/${MAXG}`:`It was ${tg.name}, ${tg.country}`;
   const dry=tg.p.indexOf(Math.min(...tg.p)),wet=tg.p.indexOf(Math.max(...tg.p));
   $("rText").textContent=`${KOPPEN[tg.k]} (${tg.k}). Wettest month: ${"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[wet]}; driest: ${"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[dry]}. Seasonal swing of ${(Math.max(...tg.t)-Math.min(...tg.t)).toFixed(1)} °C.`;
-  if(mode==="daily"){const st=store.get(statsKey())||{};$("tally").innerHTML=`<span><b>${st.played||0}</b>Played</span><span><b>${st.played?Math.round(100*(st.wins||0)/st.played):0}%</b>Solved</span><span><b>${st.streak||0}</b>Streak</span><span><b>${st.best||0}</b>Best streak</span>`}
-  else $("tally").innerHTML="";
+  if(mode==="daily"){const st=store.get(statsKey())||{};$("tally").innerHTML=`<span><b>${st.played||0}</b>Played</span><span><b>${st.played?Math.round(100*(st.wins||0)/st.played):0}%</b>Solved</span><span><b>${st.streak||0}</b>Streak</span><span><b>${st.best||0}</b>Best streak</span>`;drawDist(st)}
+  else{$("tally").innerHTML="";$("dist").innerHTML=""}
+  startCountdown();
+}
+
+// Guess distribution: wins by number of guesses, plus losses. Today's row is highlighted.
+function drawDist(st){
+  const d=st.dist||Array(MAXG).fill(0), lost=Math.max(0,(st.played||0)-(st.wins||0)), counted=d.reduce((a,b)=>a+b,0);
+  const rows=[...d.map((v,i)=>({lab:String(i+1),v,today:S.won&&S.guesses.length===i+1})),{lab:"X",v:lost,today:!S.won}];
+  const max=Math.max(1,...rows.map(r=>r.v));
+  const untracked=(st.wins||0)-counted;
+  $("dist").innerHTML=`<h3>Guess distribution</h3>`+rows.map(r=>
+    `<div class="dr${r.today?" today":""}"><span>${r.lab}</span><span class="bar" style="width:${Math.max(7,100*r.v/max)}%">${r.v}</span></div>`).join("")+
+    (untracked>0?`<div class="note">${untracked} earlier ${untracked===1?"win was":"wins were"} played before this chart existed.</div>`:"");
+}
+
+// Countdown to the next daily puzzle (local midnight, the same clock dayNum uses).
+let cdTimer=null;
+function startCountdown(){
+  const el=$("nextDaily");
+  const stop=()=>{clearInterval(cdTimer);cdTimer=null};
+  const tick=()=>{
+    if(mode!=="daily"||!S.done){el.innerHTML="";stop();return}
+    const n=new Date();
+    if(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())!==local){
+      el.innerHTML=`New puzzle is ready. <button class="mini primary" type="button" id="playNew">Play it</button>`;
+      $("playNew").onclick=()=>location.reload();stop();return}
+    const sec=Math.max(0,Math.floor((new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)-n)/1000));
+    const pad=v=>String(v).padStart(2,"0");
+    el.innerHTML=`Next daily puzzle in <b>${pad(Math.floor(sec/3600))}:${pad(Math.floor(sec/60)%60)}:${pad(sec%60)}</b>`;
+  };
+  tick();
+  if(!cdTimer&&mode==="daily"&&S.done)cdTimer=setInterval(tick,1000);
 }
 
 // ---- Shareable result card (PNG). No city names and no climograph, so it never spoils the puzzle. ----
@@ -655,7 +698,7 @@ function render(){
 function finish(won){
   S.done=true;S.won=won;
   if(mode==="daily"){const st=store.get(statsKey())||{played:0,wins:0,streak:0,best:0,last:null};
-    if(st.last!==dayNum){st.played++;if(won){st.wins++;st.streak=st.last===dayNum-1?st.streak+1:1;st.best=Math.max(st.best,st.streak)}else st.streak=0;st.last=dayNum;store.set(statsKey(),st)}}
+    if(st.last!==dayNum){st.played++;st.dist=st.dist||Array(MAXG).fill(0);if(won){st.wins++;st.dist[S.guesses.length-1]++;st.streak=st.last===dayNum-1?st.streak+1:1;st.best=Math.max(st.best,st.streak)}else st.streak=0;st.last=dayNum;store.set(statsKey(),st)}}
 }
 
 function submit(name){
