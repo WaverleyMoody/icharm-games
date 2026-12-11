@@ -39,9 +39,9 @@ h1{font-weight:700;font-size:44px;line-height:1.05;margin:6px 0 0;text-wrap:bala
 #tour[hidden]{display:none}
 .tour-dim{position:absolute;inset:0;width:100%;height:100%}
 .tour-dim>rect{fill:rgba(3,3,6,.74)}
-.tour-ring{position:absolute;border:2px solid var(--accent);border-radius:16px;box-shadow:0 0 0 4px rgba(143,147,255,.18);pointer-events:none}
-.tour-card{position:absolute;width:min(380px,calc(100vw - 24px));background:var(--surface-2);border:1px solid #33333f;border-radius:var(--radius);padding:18px 18px 14px;box-shadow:0 24px 60px rgba(0,0,0,.6);outline:none}
-.tour-step{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.tour-ring{position:absolute;border:2px solid var(--accent);border-radius:16px;box-shadow:0 0 0 4px rgba(255,255,255,.12);pointer-events:none}
+.tour-card{position:absolute;width:min(380px,calc(100vw - 24px));background:var(--surface-2);border:1px solid var(--input);border-radius:var(--radius);padding:18px 18px 14px;box-shadow:0 24px 60px rgba(0,0,0,.6);outline:none}
+.tour-step{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .tour-card h3{margin:4px 0 8px;font-size:20px;font-weight:700;letter-spacing:-.01em}
 #tourBody{font-size:14px;line-height:1.5;color:var(--muted)}
 #tourBody p{margin:0 0 8px}
@@ -70,28 +70,28 @@ h1{font-weight:700;font-size:44px;line-height:1.05;margin:6px 0 0;text-wrap:bala
 .tip:hover::after,.tip:focus::after{opacity:1;transform:none}
 .stats{display:flex;gap:20px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--muted)}
 .stats b{color:var(--ink);font-weight:600}
-.hint{border:1px dashed #2f2f3a;border-radius:var(--radius-sm);padding:10px 12px;font-size:13px;color:var(--muted);min-height:58px;background:rgba(13,13,17,.6)}
-.hint.open{border-style:solid;border-color:var(--accent);color:var(--ink);background:var(--surface)}
+.hint{border:1px dashed var(--input);border-radius:var(--radius-sm);padding:10px 12px;font-size:13px;color:var(--muted);min-height:58px;background:rgba(23,23,23,.6)}
+.hint.open{border-style:solid;border-color:var(--input);color:var(--ink);background:var(--surface)}
 .hint small{display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:2px}
 .hint .tip::after{font-weight:400;text-transform:none;letter-spacing:normal}
 .guessbox{position:relative;display:flex;gap:8px}
-#guess{flex:1;padding:11px 14px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface-2);color:var(--ink);min-width:0}
-#guess::placeholder{color:#6e6e79}
-#sugg{position:absolute;left:0;right:0;top:100%;margin-top:6px;background:var(--surface-2);border:1px solid #33333f;border-radius:var(--radius-sm);list-style:none;padding:4px 0;margin-left:0;z-index:5;max-height:320px;overflow-y:auto;display:none;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+#guess{flex:1;padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius-sm);background:rgba(255,255,255,.045);color:var(--ink);min-width:0}
+#guess::placeholder{color:var(--muted)}
+#sugg{position:absolute;left:0;right:0;top:100%;margin-top:6px;background:var(--surface-2);border:1px solid var(--input);border-radius:var(--radius-sm);list-style:none;padding:4px 0;margin-left:0;z-index:5;max-height:320px;overflow-y:auto;display:none;box-shadow:0 18px 40px rgba(0,0,0,.6)}
 #sugg li{padding:7px 14px;cursor:pointer;font-size:14px}
-#sugg li.opt[aria-selected="true"],#sugg li.opt:hover{background:rgba(91,95,232,.22)}
+#sugg li.opt[aria-selected="true"],#sugg li.opt:hover{background:var(--muted-bg)}
 #sugg li.opt{padding-left:26px}
 #sugg li.hdr{cursor:default;font-size:12px;color:var(--muted);padding:6px 14px 2px;background:none}
 #sugg li.hdr.state{padding:4px 14px 2px 24px;font-weight:600;color:var(--ink)}
 #sugg li.opt.instate{padding-left:36px}
 #sugg li .st{color:var(--muted)}
-#sugg li.hdr.cont{font-size:11px;font-weight:600;color:var(--accent);padding-top:10px;text-transform:uppercase;letter-spacing:.14em}
+#sugg li.hdr.cont{font-size:11px;font-weight:600;color:var(--muted);padding-top:10px;text-transform:uppercase;letter-spacing:.14em}
 .msg{font-size:13px;color:var(--bad);min-height:18px}
 .rows{display:flex;flex-direction:column;gap:6px}
 .row{display:grid;grid-template-columns:28px 1fr 88px 40px 64px;gap:8px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:var(--radius-sm);font-size:14px;cursor:pointer;background:var(--surface-2)}
-.row:hover{border-color:#3a3a46}
+.row:hover{border-color:rgba(255,255,255,.22)}
 .row.sel{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
-.row.empty{cursor:default;color:#3a3a46;min-height:42px;background:transparent}
+.row.empty{cursor:default;color:#404040;min-height:42px;background:transparent}
 .row .n{color:var(--muted);font-weight:600}
 .row .num{text-align:right}
 .row .arr{display:flex;justify-content:center;align-items:center}
@@ -135,7 +135,7 @@ footer{font-size:12px;color:var(--muted);max-width:65ch}
 .unit button{padding:3px 9px;font-size:12px}
 @media (max-width:520px){
   .site-nav{padding:12px 14px;gap:12px}
-  .site-nav .section{display:none}
+
   h1{font-size:34px}
   .row{grid-template-columns:22px 1fr 70px 30px 52px;font-size:13px;padding:8px}
 }
@@ -144,7 +144,7 @@ footer{font-size:12px;color:var(--muted);max-width:65ch}
 </head>
 <body>
 <div class="site-nav">
-  <a class="wordmark" href="../../">iCHARM</a><span class="sep"></span><span class="section">Games</span>
+  <a class="wordmark" href="../../">iCHARM Games</a>
   <nav><a href="../../">Home</a><a href="./" aria-current="page">Climograph Match</a></nav>
 </div>
 <div class="wrap">
@@ -466,23 +466,20 @@ async function drawCard(){
   try{await Promise.all(["500","600","700"].map(w=>document.fonts.load(`${w} 40px Inter`)))}catch(e){}
   const W=1080, cv=document.createElement("canvas"); cv.width=cv.height=W; const x=cv.getContext("2d");
   const F=(w,z)=>`${w} ${z}px Inter, system-ui, -apple-system, sans-serif`;
-  const col={bg:cssVar("--bg","#050507"),surf:cssVar("--surface","#0d0d11"),surf2:cssVar("--surface-2","#14141a"),line:cssVar("--line","#23232b"),
+  const col={bg:cssVar("--bg","#0a0a0a"),surf:cssVar("--surface-2","#171717"),surf2:cssVar("--surface-2","#171717"),line:cssVar("--line","rgba(255,255,255,.1)"),
     ink:cssVar("--ink","#f5f5f7"),muted:cssVar("--muted","#a1a1ab"),accent:cssVar("--accent","#8f93ff"),
     good:cssVar("--good","#5cc489"),warn:cssVar("--warn","#efb257"),bad:cssVar("--bad","#f0795c")};
   const pc=p=>p===100?col.good:p>=85?col.warn:col.bad;
   const tg=C[S.idx], n=S.guesses.length, L=110, R=W-110;
   // background + panel
   x.fillStyle=col.bg;x.fillRect(0,0,W,W);
-  const glow=x.createRadialGradient(W*.15,0,0,W*.15,0,W);glow.addColorStop(0,"rgba(91,95,232,.22)");glow.addColorStop(1,"rgba(91,95,232,0)");
-  x.fillStyle=glow;x.fillRect(0,0,W,W);
-  rr(x,50,50,W-100,W-100,40);x.fillStyle=col.surf;x.fill();x.lineWidth=2;x.strokeStyle=col.line;x.stroke();
-  // header: gradient wordmark | Games            Daily #N
-  x.textBaseline="alphabetic";x.font=F(700,54);
-  const wmW=x.measureText("iCHARM").width, gr=x.createLinearGradient(L,0,L+wmW,0);
-  gr.addColorStop(0,"#e8917a");gr.addColorStop(.5,"#86d494");gr.addColorStop(1,"#6aa9f0");
-  x.fillStyle=gr;x.fillText("iCHARM",L,160);
-  x.fillStyle=col.line;x.fillRect(L+wmW+24,120,2,48);
-  x.fillStyle=col.muted;x.font=F(500,34);x.fillText("Games",L+wmW+50,157);
+    rr(x,50,50,W-100,W-100,40);x.fillStyle=col.surf;x.fill();x.lineWidth=2;x.strokeStyle=col.line;x.stroke();
+  // header: gradient "iCHARM Games" wordmark            Daily #N
+  x.textBaseline="alphabetic";x.font=F(600,50);
+  const wmW=x.measureText("iCHARM Games").width, gr=x.createLinearGradient(L,0,L+wmW,0);
+  gr.addColorStop(0,"#ff6467");gr.addColorStop(.5,"#05df72");gr.addColorStop(1,"#51a2ff");
+  x.fillStyle=gr;x.fillText("iCHARM Games",L,160);
+  x.fillStyle=col.muted;x.font=F(500,34);
   x.textAlign="right";x.fillText(`${DIFF()} · ${mode==="daily"?`Daily #${dayNum}`:"Practice"}`,R,157);x.textAlign="left";
   // title + score
   x.fillStyle=col.ink;x.font=F(700,78);x.fillText("Climograph Match",L,282);
@@ -497,7 +494,7 @@ async function drawCard(){
   for(let i=0;i<MAXG;i++){
     const y=top+i*(rh+gap), g=S.guesses[i];
     rr(x,L,y,R-L,rh,16);
-    if(g==null){x.strokeStyle=col.line;x.lineWidth=2;x.stroke();x.fillStyle="#3a3a46";x.font=F(600,28);x.fillText(String(i+1),L+28,y+43);continue}
+    if(g==null){x.strokeStyle=col.line;x.lineWidth=2;x.stroke();x.fillStyle="#404040";x.font=F(600,28);x.fillText(String(i+1),L+28,y+43);continue}
     x.fillStyle=col.surf2;x.fill();x.strokeStyle=g===S.idx?col.accent:col.line;x.lineWidth=2;x.stroke();
     x.fillStyle=col.muted;x.font=F(600,28);x.fillText(String(i+1),L+28,y+43);
     const p=prox(hav(C[g],tg));
