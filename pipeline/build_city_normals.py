@@ -88,6 +88,8 @@ def main():
         }
         if c.get("state"):  # US postal abbreviation; only US cities have one
             rec["state"] = c["state"]
+        if c.get("tier"):  # "easy" = in the Easy pool (answers and guess list); "hard" = Hard only
+            rec["tier"] = c["tier"]
         out.append(rec)
 
     OUT_JSON.write_text(json.dumps({

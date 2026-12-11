@@ -1,392 +1,392 @@
-name,country,lat,lon,continent,state
-New York,USA,40.71,-74.01,North America,NY
-Los Angeles,USA,34.05,-118.24,North America,CA
-Chicago,USA,41.88,-87.63,North America,IL
-Houston,USA,29.76,-95.37,North America,TX
-Phoenix,USA,33.45,-112.07,North America,AZ
-Philadelphia,USA,39.95,-75.17,North America,PA
-San Antonio,USA,29.42,-98.49,North America,TX
-San Diego,USA,32.72,-117.16,North America,CA
-Dallas,USA,32.78,-96.8,North America,TX
-Austin,USA,30.27,-97.74,North America,TX
-San Francisco,USA,37.77,-122.42,North America,CA
-Seattle,USA,47.61,-122.33,North America,WA
-Denver,USA,39.74,-104.99,North America,CO
-"Washington, D.C.",USA,38.91,-77.04,North America,DC
-Boston,USA,42.36,-71.06,North America,MA
-Nashville,USA,36.16,-86.78,North America,TN
-Las Vegas,USA,36.17,-115.14,North America,NV
-Portland,USA,45.52,-122.68,North America,OR
-Detroit,USA,42.33,-83.05,North America,MI
-Atlanta,USA,33.75,-84.39,North America,GA
-Miami,USA,25.76,-80.19,North America,FL
-Minneapolis,USA,44.98,-93.27,North America,MN
-New Orleans,USA,29.95,-90.07,North America,LA
-Salt Lake City,USA,40.76,-111.89,North America,UT
-Kansas City,USA,39.1,-94.58,North America,MO
-St. Louis,USA,38.63,-90.2,North America,MO
-Indianapolis,USA,39.77,-86.16,North America,IN
-Anchorage,USA,61.22,-149.9,North America,AK
-Fairbanks,USA,64.84,-147.72,North America,AK
-Honolulu,USA,21.31,-157.86,Oceania,HI
-Orlando,USA,28.54,-81.38,North America,FL
-Tampa,USA,27.95,-82.46,North America,FL
-Charlotte,USA,35.23,-80.84,North America,NC
-Pittsburgh,USA,40.44,-80,North America,PA
-Cleveland,USA,41.5,-81.69,North America,OH
-Albuquerque,USA,35.08,-106.65,North America,NM
-Sacramento,USA,38.58,-121.49,North America,CA
-Memphis,USA,35.15,-90.05,North America,TN
-Oklahoma City,USA,35.47,-97.52,North America,OK
-Buffalo,USA,42.89,-78.88,North America,NY
-El Paso,USA,31.76,-106.49,North America,TX
-Tucson,USA,32.22,-110.97,North America,AZ
-Toronto,Canada,43.65,-79.38,North America,
-Montréal,Canada,45.5,-73.57,North America,
-Vancouver,Canada,49.28,-123.12,North America,
-Calgary,Canada,51.05,-114.07,North America,
-Edmonton,Canada,53.55,-113.49,North America,
-Ottawa,Canada,45.42,-75.7,North America,
-Winnipeg,Canada,49.9,-97.14,North America,
-Halifax,Canada,44.65,-63.58,North America,
-Nuuk,Greenland,64.18,-51.72,North America,
-Mexico City,Mexico,19.43,-99.13,North America,
-Guadalajara,Mexico,20.66,-103.35,North America,
-Monterrey,Mexico,25.69,-100.32,North America,
-Tijuana,Mexico,32.51,-117.04,North America,
-Cancún,Mexico,21.16,-86.85,North America,
-Havana,Cuba,23.11,-82.37,North America,
-San Juan,Puerto Rico,18.47,-66.11,North America,
-Santo Domingo,Dominican Republic,18.49,-69.93,North America,
-Panama City,Panama,8.98,-79.52,North America,
-San José,Costa Rica,9.93,-84.08,North America,
-Bogotá,Colombia,4.71,-74.07,South America,
-Medellín,Colombia,6.24,-75.58,South America,
-Caracas,Venezuela,10.49,-66.88,South America,
-Quito,Ecuador,-0.18,-78.47,South America,
-Lima,Peru,-12.05,-77.04,South America,
-Cusco,Peru,-13.53,-71.97,South America,
-La Paz,Bolivia,-16.5,-68.15,South America,
-Manaus,Brazil,-3.12,-60.02,South America,
-Brasília,Brazil,-15.79,-47.88,South America,
-Rio de Janeiro,Brazil,-22.91,-43.17,South America,
-São Paulo,Brazil,-23.55,-46.63,South America,
-Montevideo,Uruguay,-34.9,-56.16,South America,
-Buenos Aires,Argentina,-34.6,-58.38,South America,
-Santiago,Chile,-33.45,-70.67,South America,
-Punta Arenas,Chile,-53.16,-70.91,South America,
-Reykjavík,Iceland,64.15,-21.94,Europe,
-London,UK,51.51,-0.13,Europe,
-Manchester,UK,53.48,-2.24,Europe,
-Edinburgh,UK,55.95,-3.19,Europe,
-Dublin,Ireland,53.35,-6.26,Europe,
-Paris,France,48.86,2.35,Europe,
-Nice,France,43.7,7.27,Europe,
-Marseille,France,43.3,5.37,Europe,
-Madrid,Spain,40.42,-3.7,Europe,
-Barcelona,Spain,41.39,2.17,Europe,
-Seville,Spain,37.39,-5.98,Europe,
-Lisbon,Portugal,38.72,-9.14,Europe,
-Rome,Italy,41.9,12.5,Europe,
-Milan,Italy,45.46,9.19,Europe,
-Venice,Italy,45.44,12.32,Europe,
-Florence,Italy,43.77,11.26,Europe,
-Naples,Italy,40.85,14.27,Europe,
-Athens,Greece,37.98,23.73,Europe,
-Dubrovnik,Croatia,42.65,18.09,Europe,
-Amsterdam,Netherlands,52.37,4.9,Europe,
-Brussels,Belgium,50.85,4.35,Europe,
-Berlin,Germany,52.52,13.41,Europe,
-Hamburg,Germany,53.55,9.99,Europe,
-Frankfurt,Germany,50.11,8.68,Europe,
-Munich,Germany,48.14,11.58,Europe,
-Zurich,Switzerland,47.38,8.54,Europe,
-Geneva,Switzerland,46.2,6.14,Europe,
-Vienna,Austria,48.21,16.37,Europe,
-Prague,Czechia,50.08,14.44,Europe,
-Budapest,Hungary,47.5,19.04,Europe,
-Warsaw,Poland,52.23,21.01,Europe,
-Kraków,Poland,50.06,19.94,Europe,
-Copenhagen,Denmark,55.68,12.57,Europe,
-Oslo,Norway,59.91,10.75,Europe,
-Stockholm,Sweden,59.33,18.07,Europe,
-Helsinki,Finland,60.17,24.94,Europe,
-Bucharest,Romania,44.43,26.1,Europe,
-Istanbul,Türkiye,41.01,28.98,Europe,
-Kyiv,Ukraine,50.45,30.52,Europe,
-Moscow,Russia,55.76,37.62,Europe,
-Saint Petersburg,Russia,59.94,30.31,Europe,
-Cairo,Egypt,30.04,31.24,Africa,
-Alexandria,Egypt,31.2,29.92,Africa,
-Marrakesh,Morocco,31.63,-8.01,Africa,
-Casablanca,Morocco,33.57,-7.59,Africa,
-Tunis,Tunisia,36.81,10.18,Africa,
-Dakar,Senegal,14.72,-17.47,Africa,
-Timbuktu,Mali,16.77,-3,Africa,
-Accra,Ghana,5.6,-0.19,Africa,
-Lagos,Nigeria,6.52,3.38,Africa,
-Khartoum,Sudan,15.5,32.56,Africa,
-Addis Ababa,Ethiopia,9.03,38.74,Africa,
-Nairobi,Kenya,-1.29,36.82,Africa,
-Kinshasa,DR Congo,-4.32,15.31,Africa,
-Dar es Salaam,Tanzania,-6.79,39.21,Africa,
-Luanda,Angola,-8.84,13.23,Africa,
-Antananarivo,Madagascar,-18.88,47.51,Africa,
-Johannesburg,South Africa,-26.2,28.05,Africa,
-Cape Town,South Africa,-33.92,18.42,Africa,
-Jerusalem,Israel,31.77,35.21,Asia,
-Tel Aviv,Israel,32.09,34.78,Asia,
-Beirut,Lebanon,33.89,35.5,Asia,
-Amman,Jordan,31.95,35.93,Asia,
-Baghdad,Iraq,33.31,44.36,Asia,
-Riyadh,Saudi Arabia,24.71,46.68,Asia,
-Doha,Qatar,25.29,51.53,Asia,
-Dubai,UAE,25.2,55.27,Asia,
-Tehran,Iran,35.69,51.39,Asia,
-Kabul,Afghanistan,34.56,69.21,Asia,
-Karachi,Pakistan,24.86,67.01,Asia,
-Lahore,Pakistan,31.55,74.34,Asia,
-New Delhi,India,28.61,77.21,Asia,
-Mumbai,India,19.08,72.88,Asia,
-Kolkata,India,22.57,88.36,Asia,
-Bengaluru,India,12.97,77.59,Asia,
-Chennai,India,13.08,80.27,Asia,
-Kathmandu,Nepal,27.72,85.32,Asia,
-Dhaka,Bangladesh,23.81,90.41,Asia,
-Colombo,Sri Lanka,6.93,79.86,Asia,
-Almaty,Kazakhstan,43.24,76.89,Asia,
-Novosibirsk,Russia,55.01,82.93,Asia,
-Yakutsk,Russia,62.03,129.73,Asia,
-Vladivostok,Russia,43.12,131.89,Asia,
-Ulaanbaatar,Mongolia,47.89,106.91,Asia,
-Lhasa,China,29.65,91.17,Asia,
-Beijing,China,39.9,116.41,Asia,
-Harbin,China,45.8,126.53,Asia,
-Xi'an,China,34.34,108.94,Asia,
-Chengdu,China,30.57,104.07,Asia,
-Shanghai,China,31.23,121.47,Asia,
-Guangzhou,China,23.13,113.26,Asia,
-Shenzhen,China,22.54,114.06,Asia,
-Hong Kong,China,22.32,114.17,Asia,
-Taipei,Taiwan,25.03,121.57,Asia,
-Pyongyang,North Korea,39.04,125.76,Asia,
-Seoul,South Korea,37.57,126.98,Asia,
-Busan,South Korea,35.18,129.08,Asia,
-Tokyo,Japan,35.68,139.69,Asia,
-Osaka,Japan,34.69,135.5,Asia,
-Kyoto,Japan,35.01,135.77,Asia,
-Sapporo,Japan,43.06,141.35,Asia,
-Okinawa,Japan,26.21,127.68,Asia,
-Hanoi,Vietnam,21.03,105.85,Asia,
-Ho Chi Minh City,Vietnam,10.82,106.63,Asia,
-Yangon,Myanmar,16.84,96.17,Asia,
-Bangkok,Thailand,13.76,100.5,Asia,
-Phnom Penh,Cambodia,11.56,104.92,Asia,
-Kuala Lumpur,Malaysia,3.14,101.69,Asia,
-Singapore,Singapore,1.35,103.82,Asia,
-Manila,Philippines,14.6,120.98,Asia,
-Jakarta,Indonesia,-6.21,106.85,Asia,
-Bali,Indonesia,-8.65,115.22,Asia,
-Darwin,Australia,-12.46,130.84,Oceania,
-Alice Springs,Australia,-23.7,133.88,Oceania,
-Brisbane,Australia,-27.47,153.03,Oceania,
-Sydney,Australia,-33.87,151.21,Oceania,
-Melbourne,Australia,-37.81,144.96,Oceania,
-Adelaide,Australia,-34.93,138.6,Oceania,
-Perth,Australia,-31.95,115.86,Oceania,
-Hobart,Australia,-42.88,147.33,Oceania,
-Auckland,New Zealand,-36.85,174.76,Oceania,
-Wellington,New Zealand,-41.29,174.78,Oceania,
-Suva,Fiji,-18.14,178.44,Oceania,
-Papeete,Tahiti,-17.53,-149.57,Oceania,
-Milwaukee,USA,43.04,-87.91,North America,WI
-Boise,USA,43.62,-116.20,North America,ID
-Charleston,USA,32.78,-79.93,North America,SC
-Savannah,USA,32.08,-81.09,North America,GA
-Columbus,USA,39.96,-83.00,North America,OH
-Cincinnati,USA,39.10,-84.51,North America,OH
-Louisville,USA,38.25,-85.76,North America,KY
-Baltimore,USA,39.29,-76.61,North America,MD
-Richmond,USA,37.54,-77.44,North America,VA
-Raleigh,USA,35.78,-78.64,North America,NC
-Asheville,USA,35.60,-82.55,North America,NC
-Myrtle Beach,USA,33.69,-78.89,North America,SC
-Jacksonville,USA,30.33,-81.66,North America,FL
-Key West,USA,24.56,-81.78,North America,FL
-Tallahassee,USA,30.44,-84.28,North America,FL
-Birmingham,USA,33.52,-86.80,North America,AL
-Mobile,USA,30.69,-88.04,North America,AL
-Jackson,USA,32.30,-90.18,North America,MS
-Little Rock,USA,34.75,-92.29,North America,AR
-Baton Rouge,USA,30.45,-91.19,North America,LA
-Knoxville,USA,35.96,-83.92,North America,TN
-Tulsa,USA,36.15,-95.99,North America,OK
-Wichita,USA,37.69,-97.34,North America,KS
-Omaha,USA,41.26,-95.94,North America,NE
-Des Moines,USA,41.59,-93.62,North America,IA
-Madison,USA,43.07,-89.40,North America,WI
-Green Bay,USA,44.51,-88.01,North America,WI
-Grand Rapids,USA,42.96,-85.67,North America,MI
-Duluth,USA,46.79,-92.10,North America,MN
-Fargo,USA,46.88,-96.79,North America,ND
-Bismarck,USA,46.81,-100.78,North America,ND
-Sioux Falls,USA,43.55,-96.73,North America,SD
-Rapid City,USA,44.08,-103.23,North America,SD
-Billings,USA,45.78,-108.50,North America,MT
-Missoula,USA,46.87,-113.99,North America,MT
-Cheyenne,USA,41.14,-104.82,North America,WY
-Colorado Springs,USA,38.83,-104.82,North America,CO
-Santa Fe,USA,35.69,-105.94,North America,NM
-Flagstaff,USA,35.20,-111.65,North America,AZ
-Reno,USA,39.53,-119.81,North America,NV
-Spokane,USA,47.66,-117.43,North America,WA
-Eugene,USA,44.05,-123.09,North America,OR
-Fresno,USA,36.74,-119.79,North America,CA
-Santa Barbara,USA,34.42,-119.70,North America,CA
-Juneau,USA,58.30,-134.42,North America,AK
-Utqiagvik,USA,71.29,-156.79,North America,AK
-Hilo,USA,19.71,-155.08,Oceania,HI
-Hartford,USA,41.77,-72.67,North America,CT
-Providence,USA,41.82,-71.41,North America,RI
-Burlington,USA,44.48,-73.21,North America,VT
-Bangor,USA,44.80,-68.77,North America,ME
-Albany,USA,42.65,-73.76,North America,NY
-Syracuse,USA,43.05,-76.15,North America,NY
-Atlantic City,USA,39.36,-74.42,North America,NJ
-Corpus Christi,USA,27.80,-97.40,North America,TX
-Amarillo,USA,35.19,-101.83,North America,TX
-Lexington,USA,38.04,-84.50,North America,KY
-Roanoke,USA,37.27,-79.94,North America,VA
-Québec City,Canada,46.81,-71.21,North America,
-Victoria,Canada,48.43,-123.37,North America,
-Regina,Canada,50.45,-104.62,North America,
-Saskatoon,Canada,52.13,-106.67,North America,
-St. John's,Canada,47.56,-52.71,North America,
-Whitehorse,Canada,60.72,-135.06,North America,
-Yellowknife,Canada,62.45,-114.37,North America,
-Iqaluit,Canada,63.75,-68.52,North America,
-Churchill,Canada,58.77,-94.17,North America,
-Acapulco,Mexico,16.86,-99.88,North America,
-Puerto Vallarta,Mexico,20.65,-105.23,North America,
-Cabo San Lucas,Mexico,22.89,-109.92,North America,
-Oaxaca,Mexico,17.07,-96.72,North America,
-Mérida,Mexico,20.97,-89.62,North America,
-Guatemala City,Guatemala,14.63,-90.51,North America,
-San Salvador,El Salvador,13.69,-89.22,North America,
-Tegucigalpa,Honduras,14.07,-87.19,North America,
-Managua,Nicaragua,12.11,-86.24,North America,
-Belize City,Belize,17.50,-88.20,North America,
-Kingston,Jamaica,17.97,-76.79,North America,
-Nassau,Bahamas,25.04,-77.35,North America,
-Port-au-Prince,Haiti,18.54,-72.34,North America,
-Bridgetown,Barbados,13.10,-59.61,North America,
-Punta Cana,Dominican Republic,18.58,-68.40,North America,
-Liverpool,UK,53.41,-2.98,Europe,
-Glasgow,UK,55.86,-4.25,Europe,
-Belfast,UK,54.60,-5.93,Europe,
-Cardiff,UK,51.48,-3.18,Europe,
-Galway,Ireland,53.27,-9.05,Europe,
-Lyon,France,45.76,4.84,Europe,
-Bordeaux,France,44.84,-0.58,Europe,
-Strasbourg,France,48.57,7.75,Europe,
-Toulouse,France,43.60,1.44,Europe,
-Valencia,Spain,39.47,-0.38,Europe,
-Málaga,Spain,36.72,-4.42,Europe,
-Granada,Spain,37.18,-3.60,Europe,
-Bilbao,Spain,43.26,-2.93,Europe,
-Ibiza,Spain,38.91,1.43,Europe,
-Porto,Portugal,41.15,-8.61,Europe,
-Turin,Italy,45.07,7.69,Europe,
-Bologna,Italy,44.49,11.34,Europe,
-Genoa,Italy,44.41,8.93,Europe,
-Palermo,Italy,38.12,13.36,Europe,
-Santorini,Greece,36.42,25.43,Europe,
-Thessaloniki,Greece,40.64,22.94,Europe,
-Luxembourg City,Luxembourg,49.61,6.13,Europe,
-Cologne,Germany,50.94,6.96,Europe,
-Dresden,Germany,51.05,13.74,Europe,
-Stuttgart,Germany,48.78,9.18,Europe,
-Salzburg,Austria,47.81,13.05,Europe,
-Ljubljana,Slovenia,46.06,14.51,Europe,
-Zagreb,Croatia,45.81,15.98,Europe,
-Split,Croatia,43.51,16.44,Europe,
-Sarajevo,Bosnia and Herzegovina,43.86,18.41,Europe,
-Belgrade,Serbia,44.79,20.45,Europe,
-Sofia,Bulgaria,42.70,23.32,Europe,
-Gdańsk,Poland,54.35,18.65,Europe,
-Vilnius,Lithuania,54.69,25.28,Europe,
-Riga,Latvia,56.95,24.11,Europe,
-Tallinn,Estonia,59.44,24.75,Europe,
-Bergen,Norway,60.39,5.32,Europe,
-Tromsø,Norway,69.65,18.96,Europe,
-Gothenburg,Sweden,57.71,11.97,Europe,
-Valletta,Malta,35.90,14.51,Europe,
-Odesa,Ukraine,46.48,30.72,Europe,
-Lviv,Ukraine,49.84,24.03,Europe,
-Minsk,Belarus,53.90,27.57,Europe,
-Sochi,Russia,43.60,39.73,Europe,
-Ankara,Türkiye,39.93,32.86,Asia,
-Antalya,Türkiye,36.90,30.70,Asia,
-Damascus,Syria,33.51,36.29,Asia,
-Mecca,Saudi Arabia,21.39,39.86,Asia,
-Kuwait City,Kuwait,29.38,47.98,Asia,
-Muscat,Oman,23.59,58.41,Asia,
-Baku,Azerbaijan,40.41,49.87,Asia,
-Tbilisi,Georgia,41.72,44.79,Asia,
-Yerevan,Armenia,40.18,44.51,Asia,
-Tashkent,Uzbekistan,41.30,69.24,Asia,
-Samarkand,Uzbekistan,39.65,66.96,Asia,
-Islamabad,Pakistan,33.68,73.05,Asia,
-Jaipur,India,26.91,75.79,Asia,
-Varanasi,India,25.32,82.97,Asia,
-Goa,India,15.49,73.83,Asia,
-Hyderabad,India,17.39,78.49,Asia,
-Malé,Maldives,4.18,73.51,Asia,
-Hiroshima,Japan,34.39,132.46,Asia,
-Nagasaki,Japan,32.75,129.88,Asia,
-Wuhan,China,30.59,114.31,Asia,
-Chongqing,China,29.56,106.55,Asia,
-Kunming,China,25.04,102.71,Asia,
-Ürümqi,China,43.83,87.62,Asia,
-Chiang Mai,Thailand,18.79,98.98,Asia,
-Phuket,Thailand,7.88,98.39,Asia,
-Da Nang,Vietnam,16.05,108.22,Asia,
-Siem Reap,Cambodia,13.36,103.86,Asia,
-Mandalay,Myanmar,21.96,96.09,Asia,
-Cebu,Philippines,10.32,123.89,Asia,
-Algiers,Algeria,36.75,3.06,Africa,
-Tripoli,Libya,32.89,13.19,Africa,
-Fez,Morocco,34.03,-5.00,Africa,
-Luxor,Egypt,25.69,32.64,Africa,
-Bamako,Mali,12.64,-8.00,Africa,
-Freetown,Sierra Leone,8.48,-13.23,Africa,
-Monrovia,Liberia,6.30,-10.80,Africa,
-Abidjan,Ivory Coast,5.36,-4.01,Africa,
-Abuja,Nigeria,9.06,7.49,Africa,
-Kampala,Uganda,0.35,32.58,Africa,
-Kigali,Rwanda,-1.95,30.06,Africa,
-Mogadishu,Somalia,2.05,45.32,Africa,
-Mombasa,Kenya,-4.04,39.67,Africa,
-Zanzibar,Tanzania,-6.16,39.19,Africa,
-Lusaka,Zambia,-15.39,28.32,Africa,
-Harare,Zimbabwe,-17.83,31.05,Africa,
-Windhoek,Namibia,-22.56,17.08,Africa,
-Durban,South Africa,-29.86,31.02,Africa,
-Cartagena,Colombia,10.39,-75.51,South America,
-Iquitos,Peru,-3.75,-73.25,South America,
-Asunción,Paraguay,-25.26,-57.58,South America,
-Georgetown,Guyana,6.80,-58.16,South America,
-Salvador,Brazil,-12.97,-38.50,South America,
-Recife,Brazil,-8.05,-34.88,South America,
-Fortaleza,Brazil,-3.73,-38.53,South America,
-Mendoza,Argentina,-32.89,-68.85,South America,
-Bariloche,Argentina,-41.13,-71.31,South America,
-Ushuaia,Argentina,-54.80,-68.30,South America,
-Christchurch,New Zealand,-43.53,172.64,Oceania,
-Cairns,Australia,-16.92,145.77,Oceania,
-Canberra,Australia,-35.28,149.13,Oceania,
-Port Moresby,Papua New Guinea,-9.44,147.18,Oceania,
-Nouméa,New Caledonia,-22.27,166.46,Oceania,
-Apia,Samoa,-13.83,-171.77,Oceania,
-Guam,Guam,13.47,144.75,Oceania,
-San Jose,USA,37.34,-121.89,North America,CA
+name,country,lat,lon,continent,state,tier
+New York,USA,40.71,-74.01,North America,NY,easy
+Los Angeles,USA,34.05,-118.24,North America,CA,easy
+Chicago,USA,41.88,-87.63,North America,IL,easy
+Houston,USA,29.76,-95.37,North America,TX,easy
+Phoenix,USA,33.45,-112.07,North America,AZ,easy
+Philadelphia,USA,39.95,-75.17,North America,PA,easy
+San Antonio,USA,29.42,-98.49,North America,TX,easy
+San Diego,USA,32.72,-117.16,North America,CA,easy
+Dallas,USA,32.78,-96.8,North America,TX,easy
+Austin,USA,30.27,-97.74,North America,TX,easy
+San Francisco,USA,37.77,-122.42,North America,CA,easy
+Seattle,USA,47.61,-122.33,North America,WA,easy
+Denver,USA,39.74,-104.99,North America,CO,easy
+"Washington, D.C.",USA,38.91,-77.04,North America,DC,easy
+Boston,USA,42.36,-71.06,North America,MA,easy
+Nashville,USA,36.16,-86.78,North America,TN,easy
+Las Vegas,USA,36.17,-115.14,North America,NV,easy
+Portland,USA,45.52,-122.68,North America,OR,easy
+Detroit,USA,42.33,-83.05,North America,MI,easy
+Atlanta,USA,33.75,-84.39,North America,GA,easy
+Miami,USA,25.76,-80.19,North America,FL,easy
+Minneapolis,USA,44.98,-93.27,North America,MN,easy
+New Orleans,USA,29.95,-90.07,North America,LA,easy
+Salt Lake City,USA,40.76,-111.89,North America,UT,easy
+Kansas City,USA,39.1,-94.58,North America,MO,easy
+St. Louis,USA,38.63,-90.2,North America,MO,easy
+Indianapolis,USA,39.77,-86.16,North America,IN,easy
+Anchorage,USA,61.22,-149.9,North America,AK,easy
+Fairbanks,USA,64.84,-147.72,North America,AK,easy
+Honolulu,USA,21.31,-157.86,Oceania,HI,easy
+Orlando,USA,28.54,-81.38,North America,FL,easy
+Tampa,USA,27.95,-82.46,North America,FL,easy
+Charlotte,USA,35.23,-80.84,North America,NC,easy
+Pittsburgh,USA,40.44,-80,North America,PA,easy
+Cleveland,USA,41.5,-81.69,North America,OH,easy
+Albuquerque,USA,35.08,-106.65,North America,NM,easy
+Sacramento,USA,38.58,-121.49,North America,CA,easy
+Memphis,USA,35.15,-90.05,North America,TN,easy
+Oklahoma City,USA,35.47,-97.52,North America,OK,easy
+Buffalo,USA,42.89,-78.88,North America,NY,easy
+El Paso,USA,31.76,-106.49,North America,TX,easy
+Tucson,USA,32.22,-110.97,North America,AZ,easy
+Toronto,Canada,43.65,-79.38,North America,,easy
+Montréal,Canada,45.5,-73.57,North America,,easy
+Vancouver,Canada,49.28,-123.12,North America,,easy
+Calgary,Canada,51.05,-114.07,North America,,easy
+Edmonton,Canada,53.55,-113.49,North America,,hard
+Ottawa,Canada,45.42,-75.7,North America,,easy
+Winnipeg,Canada,49.9,-97.14,North America,,hard
+Halifax,Canada,44.65,-63.58,North America,,hard
+Nuuk,Greenland,64.18,-51.72,North America,,hard
+Mexico City,Mexico,19.43,-99.13,North America,,easy
+Guadalajara,Mexico,20.66,-103.35,North America,,hard
+Monterrey,Mexico,25.69,-100.32,North America,,hard
+Tijuana,Mexico,32.51,-117.04,North America,,hard
+Cancún,Mexico,21.16,-86.85,North America,,easy
+Havana,Cuba,23.11,-82.37,North America,,easy
+San Juan,Puerto Rico,18.47,-66.11,North America,,easy
+Santo Domingo,Dominican Republic,18.49,-69.93,North America,,hard
+Panama City,Panama,8.98,-79.52,North America,,easy
+San José,Costa Rica,9.93,-84.08,North America,,hard
+Bogotá,Colombia,4.71,-74.07,South America,,easy
+Medellín,Colombia,6.24,-75.58,South America,,hard
+Caracas,Venezuela,10.49,-66.88,South America,,hard
+Quito,Ecuador,-0.18,-78.47,South America,,easy
+Lima,Peru,-12.05,-77.04,South America,,easy
+Cusco,Peru,-13.53,-71.97,South America,,hard
+La Paz,Bolivia,-16.5,-68.15,South America,,hard
+Manaus,Brazil,-3.12,-60.02,South America,,easy
+Brasília,Brazil,-15.79,-47.88,South America,,hard
+Rio de Janeiro,Brazil,-22.91,-43.17,South America,,easy
+São Paulo,Brazil,-23.55,-46.63,South America,,easy
+Montevideo,Uruguay,-34.9,-56.16,South America,,hard
+Buenos Aires,Argentina,-34.6,-58.38,South America,,easy
+Santiago,Chile,-33.45,-70.67,South America,,easy
+Punta Arenas,Chile,-53.16,-70.91,South America,,hard
+Reykjavík,Iceland,64.15,-21.94,Europe,,easy
+London,UK,51.51,-0.13,Europe,,easy
+Manchester,UK,53.48,-2.24,Europe,,hard
+Edinburgh,UK,55.95,-3.19,Europe,,easy
+Dublin,Ireland,53.35,-6.26,Europe,,easy
+Paris,France,48.86,2.35,Europe,,easy
+Nice,France,43.7,7.27,Europe,,easy
+Marseille,France,43.3,5.37,Europe,,hard
+Madrid,Spain,40.42,-3.7,Europe,,easy
+Barcelona,Spain,41.39,2.17,Europe,,easy
+Seville,Spain,37.39,-5.98,Europe,,hard
+Lisbon,Portugal,38.72,-9.14,Europe,,easy
+Rome,Italy,41.9,12.5,Europe,,easy
+Milan,Italy,45.46,9.19,Europe,,easy
+Venice,Italy,45.44,12.32,Europe,,easy
+Florence,Italy,43.77,11.26,Europe,,easy
+Naples,Italy,40.85,14.27,Europe,,hard
+Athens,Greece,37.98,23.73,Europe,,easy
+Dubrovnik,Croatia,42.65,18.09,Europe,,hard
+Amsterdam,Netherlands,52.37,4.9,Europe,,easy
+Brussels,Belgium,50.85,4.35,Europe,,easy
+Berlin,Germany,52.52,13.41,Europe,,easy
+Hamburg,Germany,53.55,9.99,Europe,,hard
+Frankfurt,Germany,50.11,8.68,Europe,,hard
+Munich,Germany,48.14,11.58,Europe,,easy
+Zurich,Switzerland,47.38,8.54,Europe,,easy
+Geneva,Switzerland,46.2,6.14,Europe,,hard
+Vienna,Austria,48.21,16.37,Europe,,easy
+Prague,Czechia,50.08,14.44,Europe,,easy
+Budapest,Hungary,47.5,19.04,Europe,,easy
+Warsaw,Poland,52.23,21.01,Europe,,easy
+Kraków,Poland,50.06,19.94,Europe,,hard
+Copenhagen,Denmark,55.68,12.57,Europe,,easy
+Oslo,Norway,59.91,10.75,Europe,,easy
+Stockholm,Sweden,59.33,18.07,Europe,,easy
+Helsinki,Finland,60.17,24.94,Europe,,easy
+Bucharest,Romania,44.43,26.1,Europe,,hard
+Istanbul,Türkiye,41.01,28.98,Europe,,easy
+Kyiv,Ukraine,50.45,30.52,Europe,,hard
+Moscow,Russia,55.76,37.62,Europe,,easy
+Saint Petersburg,Russia,59.94,30.31,Europe,,easy
+Cairo,Egypt,30.04,31.24,Africa,,easy
+Alexandria,Egypt,31.2,29.92,Africa,,hard
+Marrakesh,Morocco,31.63,-8.01,Africa,,easy
+Casablanca,Morocco,33.57,-7.59,Africa,,easy
+Tunis,Tunisia,36.81,10.18,Africa,,hard
+Dakar,Senegal,14.72,-17.47,Africa,,easy
+Timbuktu,Mali,16.77,-3,Africa,,hard
+Accra,Ghana,5.6,-0.19,Africa,,easy
+Lagos,Nigeria,6.52,3.38,Africa,,easy
+Khartoum,Sudan,15.5,32.56,Africa,,hard
+Addis Ababa,Ethiopia,9.03,38.74,Africa,,easy
+Nairobi,Kenya,-1.29,36.82,Africa,,easy
+Kinshasa,DR Congo,-4.32,15.31,Africa,,hard
+Dar es Salaam,Tanzania,-6.79,39.21,Africa,,hard
+Luanda,Angola,-8.84,13.23,Africa,,hard
+Antananarivo,Madagascar,-18.88,47.51,Africa,,hard
+Johannesburg,South Africa,-26.2,28.05,Africa,,easy
+Cape Town,South Africa,-33.92,18.42,Africa,,easy
+Jerusalem,Israel,31.77,35.21,Asia,,easy
+Tel Aviv,Israel,32.09,34.78,Asia,,easy
+Beirut,Lebanon,33.89,35.5,Asia,,hard
+Amman,Jordan,31.95,35.93,Asia,,hard
+Baghdad,Iraq,33.31,44.36,Asia,,hard
+Riyadh,Saudi Arabia,24.71,46.68,Asia,,easy
+Doha,Qatar,25.29,51.53,Asia,,easy
+Dubai,UAE,25.2,55.27,Asia,,easy
+Tehran,Iran,35.69,51.39,Asia,,easy
+Kabul,Afghanistan,34.56,69.21,Asia,,hard
+Karachi,Pakistan,24.86,67.01,Asia,,easy
+Lahore,Pakistan,31.55,74.34,Asia,,hard
+New Delhi,India,28.61,77.21,Asia,,easy
+Mumbai,India,19.08,72.88,Asia,,easy
+Kolkata,India,22.57,88.36,Asia,,easy
+Bengaluru,India,12.97,77.59,Asia,,easy
+Chennai,India,13.08,80.27,Asia,,hard
+Kathmandu,Nepal,27.72,85.32,Asia,,easy
+Dhaka,Bangladesh,23.81,90.41,Asia,,easy
+Colombo,Sri Lanka,6.93,79.86,Asia,,hard
+Almaty,Kazakhstan,43.24,76.89,Asia,,hard
+Novosibirsk,Russia,55.01,82.93,Asia,,hard
+Yakutsk,Russia,62.03,129.73,Asia,,hard
+Vladivostok,Russia,43.12,131.89,Asia,,hard
+Ulaanbaatar,Mongolia,47.89,106.91,Asia,,easy
+Lhasa,China,29.65,91.17,Asia,,hard
+Beijing,China,39.9,116.41,Asia,,easy
+Harbin,China,45.8,126.53,Asia,,hard
+Xi'an,China,34.34,108.94,Asia,,hard
+Chengdu,China,30.57,104.07,Asia,,hard
+Shanghai,China,31.23,121.47,Asia,,easy
+Guangzhou,China,23.13,113.26,Asia,,easy
+Shenzhen,China,22.54,114.06,Asia,,hard
+Hong Kong,China,22.32,114.17,Asia,,easy
+Taipei,Taiwan,25.03,121.57,Asia,,easy
+Pyongyang,North Korea,39.04,125.76,Asia,,hard
+Seoul,South Korea,37.57,126.98,Asia,,easy
+Busan,South Korea,35.18,129.08,Asia,,hard
+Tokyo,Japan,35.68,139.69,Asia,,easy
+Osaka,Japan,34.69,135.5,Asia,,easy
+Kyoto,Japan,35.01,135.77,Asia,,easy
+Sapporo,Japan,43.06,141.35,Asia,,easy
+Okinawa,Japan,26.21,127.68,Asia,,hard
+Hanoi,Vietnam,21.03,105.85,Asia,,easy
+Ho Chi Minh City,Vietnam,10.82,106.63,Asia,,easy
+Yangon,Myanmar,16.84,96.17,Asia,,hard
+Bangkok,Thailand,13.76,100.5,Asia,,easy
+Phnom Penh,Cambodia,11.56,104.92,Asia,,hard
+Kuala Lumpur,Malaysia,3.14,101.69,Asia,,easy
+Singapore,Singapore,1.35,103.82,Asia,,easy
+Manila,Philippines,14.6,120.98,Asia,,easy
+Jakarta,Indonesia,-6.21,106.85,Asia,,easy
+Bali,Indonesia,-8.65,115.22,Asia,,easy
+Darwin,Australia,-12.46,130.84,Oceania,,easy
+Alice Springs,Australia,-23.7,133.88,Oceania,,easy
+Brisbane,Australia,-27.47,153.03,Oceania,,easy
+Sydney,Australia,-33.87,151.21,Oceania,,easy
+Melbourne,Australia,-37.81,144.96,Oceania,,easy
+Adelaide,Australia,-34.93,138.6,Oceania,,easy
+Perth,Australia,-31.95,115.86,Oceania,,easy
+Hobart,Australia,-42.88,147.33,Oceania,,hard
+Auckland,New Zealand,-36.85,174.76,Oceania,,easy
+Wellington,New Zealand,-41.29,174.78,Oceania,,easy
+Suva,Fiji,-18.14,178.44,Oceania,,hard
+Papeete,Tahiti,-17.53,-149.57,Oceania,,hard
+Milwaukee,USA,43.04,-87.91,North America,WI,easy
+Boise,USA,43.62,-116.20,North America,ID,easy
+Charleston,USA,32.78,-79.93,North America,SC,hard
+Savannah,USA,32.08,-81.09,North America,GA,hard
+Columbus,USA,39.96,-83.00,North America,OH,easy
+Cincinnati,USA,39.10,-84.51,North America,OH,hard
+Louisville,USA,38.25,-85.76,North America,KY,hard
+Baltimore,USA,39.29,-76.61,North America,MD,easy
+Richmond,USA,37.54,-77.44,North America,VA,hard
+Raleigh,USA,35.78,-78.64,North America,NC,hard
+Asheville,USA,35.60,-82.55,North America,NC,hard
+Myrtle Beach,USA,33.69,-78.89,North America,SC,hard
+Jacksonville,USA,30.33,-81.66,North America,FL,easy
+Key West,USA,24.56,-81.78,North America,FL,easy
+Tallahassee,USA,30.44,-84.28,North America,FL,hard
+Birmingham,USA,33.52,-86.80,North America,AL,hard
+Mobile,USA,30.69,-88.04,North America,AL,hard
+Jackson,USA,32.30,-90.18,North America,MS,hard
+Little Rock,USA,34.75,-92.29,North America,AR,hard
+Baton Rouge,USA,30.45,-91.19,North America,LA,hard
+Knoxville,USA,35.96,-83.92,North America,TN,hard
+Tulsa,USA,36.15,-95.99,North America,OK,hard
+Wichita,USA,37.69,-97.34,North America,KS,hard
+Omaha,USA,41.26,-95.94,North America,NE,easy
+Des Moines,USA,41.59,-93.62,North America,IA,hard
+Madison,USA,43.07,-89.40,North America,WI,hard
+Green Bay,USA,44.51,-88.01,North America,WI,hard
+Grand Rapids,USA,42.96,-85.67,North America,MI,hard
+Duluth,USA,46.79,-92.10,North America,MN,hard
+Fargo,USA,46.88,-96.79,North America,ND,hard
+Bismarck,USA,46.81,-100.78,North America,ND,hard
+Sioux Falls,USA,43.55,-96.73,North America,SD,hard
+Rapid City,USA,44.08,-103.23,North America,SD,hard
+Billings,USA,45.78,-108.50,North America,MT,hard
+Missoula,USA,46.87,-113.99,North America,MT,hard
+Cheyenne,USA,41.14,-104.82,North America,WY,hard
+Colorado Springs,USA,38.83,-104.82,North America,CO,hard
+Santa Fe,USA,35.69,-105.94,North America,NM,hard
+Flagstaff,USA,35.20,-111.65,North America,AZ,hard
+Reno,USA,39.53,-119.81,North America,NV,hard
+Spokane,USA,47.66,-117.43,North America,WA,hard
+Eugene,USA,44.05,-123.09,North America,OR,hard
+Fresno,USA,36.74,-119.79,North America,CA,hard
+Santa Barbara,USA,34.42,-119.70,North America,CA,hard
+Juneau,USA,58.30,-134.42,North America,AK,hard
+Utqiagvik,USA,71.29,-156.79,North America,AK,hard
+Hilo,USA,19.71,-155.08,Oceania,HI,hard
+Hartford,USA,41.77,-72.67,North America,CT,hard
+Providence,USA,41.82,-71.41,North America,RI,hard
+Burlington,USA,44.48,-73.21,North America,VT,hard
+Bangor,USA,44.80,-68.77,North America,ME,hard
+Albany,USA,42.65,-73.76,North America,NY,hard
+Syracuse,USA,43.05,-76.15,North America,NY,hard
+Atlantic City,USA,39.36,-74.42,North America,NJ,hard
+Corpus Christi,USA,27.80,-97.40,North America,TX,hard
+Amarillo,USA,35.19,-101.83,North America,TX,hard
+Lexington,USA,38.04,-84.50,North America,KY,hard
+Roanoke,USA,37.27,-79.94,North America,VA,hard
+Québec City,Canada,46.81,-71.21,North America,,hard
+Victoria,Canada,48.43,-123.37,North America,,hard
+Regina,Canada,50.45,-104.62,North America,,hard
+Saskatoon,Canada,52.13,-106.67,North America,,hard
+St. John's,Canada,47.56,-52.71,North America,,hard
+Whitehorse,Canada,60.72,-135.06,North America,,hard
+Yellowknife,Canada,62.45,-114.37,North America,,hard
+Iqaluit,Canada,63.75,-68.52,North America,,hard
+Churchill,Canada,58.77,-94.17,North America,,hard
+Acapulco,Mexico,16.86,-99.88,North America,,hard
+Puerto Vallarta,Mexico,20.65,-105.23,North America,,hard
+Cabo San Lucas,Mexico,22.89,-109.92,North America,,hard
+Oaxaca,Mexico,17.07,-96.72,North America,,hard
+Mérida,Mexico,20.97,-89.62,North America,,hard
+Guatemala City,Guatemala,14.63,-90.51,North America,,hard
+San Salvador,El Salvador,13.69,-89.22,North America,,hard
+Tegucigalpa,Honduras,14.07,-87.19,North America,,hard
+Managua,Nicaragua,12.11,-86.24,North America,,hard
+Belize City,Belize,17.50,-88.20,North America,,hard
+Kingston,Jamaica,17.97,-76.79,North America,,hard
+Nassau,Bahamas,25.04,-77.35,North America,,easy
+Port-au-Prince,Haiti,18.54,-72.34,North America,,hard
+Bridgetown,Barbados,13.10,-59.61,North America,,hard
+Punta Cana,Dominican Republic,18.58,-68.40,North America,,hard
+Liverpool,UK,53.41,-2.98,Europe,,hard
+Glasgow,UK,55.86,-4.25,Europe,,hard
+Belfast,UK,54.60,-5.93,Europe,,hard
+Cardiff,UK,51.48,-3.18,Europe,,hard
+Galway,Ireland,53.27,-9.05,Europe,,hard
+Lyon,France,45.76,4.84,Europe,,hard
+Bordeaux,France,44.84,-0.58,Europe,,hard
+Strasbourg,France,48.57,7.75,Europe,,hard
+Toulouse,France,43.60,1.44,Europe,,hard
+Valencia,Spain,39.47,-0.38,Europe,,hard
+Málaga,Spain,36.72,-4.42,Europe,,hard
+Granada,Spain,37.18,-3.60,Europe,,hard
+Bilbao,Spain,43.26,-2.93,Europe,,hard
+Ibiza,Spain,38.91,1.43,Europe,,hard
+Porto,Portugal,41.15,-8.61,Europe,,hard
+Turin,Italy,45.07,7.69,Europe,,hard
+Bologna,Italy,44.49,11.34,Europe,,hard
+Genoa,Italy,44.41,8.93,Europe,,hard
+Palermo,Italy,38.12,13.36,Europe,,hard
+Santorini,Greece,36.42,25.43,Europe,,hard
+Thessaloniki,Greece,40.64,22.94,Europe,,hard
+Luxembourg City,Luxembourg,49.61,6.13,Europe,,hard
+Cologne,Germany,50.94,6.96,Europe,,hard
+Dresden,Germany,51.05,13.74,Europe,,hard
+Stuttgart,Germany,48.78,9.18,Europe,,hard
+Salzburg,Austria,47.81,13.05,Europe,,hard
+Ljubljana,Slovenia,46.06,14.51,Europe,,hard
+Zagreb,Croatia,45.81,15.98,Europe,,hard
+Split,Croatia,43.51,16.44,Europe,,hard
+Sarajevo,Bosnia and Herzegovina,43.86,18.41,Europe,,hard
+Belgrade,Serbia,44.79,20.45,Europe,,hard
+Sofia,Bulgaria,42.70,23.32,Europe,,hard
+Gdańsk,Poland,54.35,18.65,Europe,,hard
+Vilnius,Lithuania,54.69,25.28,Europe,,hard
+Riga,Latvia,56.95,24.11,Europe,,hard
+Tallinn,Estonia,59.44,24.75,Europe,,hard
+Bergen,Norway,60.39,5.32,Europe,,hard
+Tromsø,Norway,69.65,18.96,Europe,,hard
+Gothenburg,Sweden,57.71,11.97,Europe,,hard
+Valletta,Malta,35.90,14.51,Europe,,hard
+Odesa,Ukraine,46.48,30.72,Europe,,hard
+Lviv,Ukraine,49.84,24.03,Europe,,hard
+Minsk,Belarus,53.90,27.57,Europe,,hard
+Sochi,Russia,43.60,39.73,Europe,,hard
+Ankara,Türkiye,39.93,32.86,Asia,,hard
+Antalya,Türkiye,36.90,30.70,Asia,,hard
+Damascus,Syria,33.51,36.29,Asia,,hard
+Mecca,Saudi Arabia,21.39,39.86,Asia,,hard
+Kuwait City,Kuwait,29.38,47.98,Asia,,hard
+Muscat,Oman,23.59,58.41,Asia,,hard
+Baku,Azerbaijan,40.41,49.87,Asia,,hard
+Tbilisi,Georgia,41.72,44.79,Asia,,hard
+Yerevan,Armenia,40.18,44.51,Asia,,hard
+Tashkent,Uzbekistan,41.30,69.24,Asia,,hard
+Samarkand,Uzbekistan,39.65,66.96,Asia,,hard
+Islamabad,Pakistan,33.68,73.05,Asia,,hard
+Jaipur,India,26.91,75.79,Asia,,hard
+Varanasi,India,25.32,82.97,Asia,,hard
+Goa,India,15.49,73.83,Asia,,hard
+Hyderabad,India,17.39,78.49,Asia,,hard
+Malé,Maldives,4.18,73.51,Asia,,hard
+Hiroshima,Japan,34.39,132.46,Asia,,hard
+Nagasaki,Japan,32.75,129.88,Asia,,hard
+Wuhan,China,30.59,114.31,Asia,,hard
+Chongqing,China,29.56,106.55,Asia,,hard
+Kunming,China,25.04,102.71,Asia,,hard
+Ürümqi,China,43.83,87.62,Asia,,hard
+Chiang Mai,Thailand,18.79,98.98,Asia,,hard
+Phuket,Thailand,7.88,98.39,Asia,,hard
+Da Nang,Vietnam,16.05,108.22,Asia,,hard
+Siem Reap,Cambodia,13.36,103.86,Asia,,hard
+Mandalay,Myanmar,21.96,96.09,Asia,,hard
+Cebu,Philippines,10.32,123.89,Asia,,hard
+Algiers,Algeria,36.75,3.06,Africa,,hard
+Tripoli,Libya,32.89,13.19,Africa,,hard
+Fez,Morocco,34.03,-5.00,Africa,,hard
+Luxor,Egypt,25.69,32.64,Africa,,hard
+Bamako,Mali,12.64,-8.00,Africa,,hard
+Freetown,Sierra Leone,8.48,-13.23,Africa,,hard
+Monrovia,Liberia,6.30,-10.80,Africa,,hard
+Abidjan,Ivory Coast,5.36,-4.01,Africa,,hard
+Abuja,Nigeria,9.06,7.49,Africa,,hard
+Kampala,Uganda,0.35,32.58,Africa,,hard
+Kigali,Rwanda,-1.95,30.06,Africa,,hard
+Mogadishu,Somalia,2.05,45.32,Africa,,hard
+Mombasa,Kenya,-4.04,39.67,Africa,,hard
+Zanzibar,Tanzania,-6.16,39.19,Africa,,hard
+Lusaka,Zambia,-15.39,28.32,Africa,,hard
+Harare,Zimbabwe,-17.83,31.05,Africa,,hard
+Windhoek,Namibia,-22.56,17.08,Africa,,hard
+Durban,South Africa,-29.86,31.02,Africa,,hard
+Cartagena,Colombia,10.39,-75.51,South America,,hard
+Iquitos,Peru,-3.75,-73.25,South America,,hard
+Asunción,Paraguay,-25.26,-57.58,South America,,hard
+Georgetown,Guyana,6.80,-58.16,South America,,hard
+Salvador,Brazil,-12.97,-38.50,South America,,hard
+Recife,Brazil,-8.05,-34.88,South America,,hard
+Fortaleza,Brazil,-3.73,-38.53,South America,,hard
+Mendoza,Argentina,-32.89,-68.85,South America,,hard
+Bariloche,Argentina,-41.13,-71.31,South America,,hard
+Ushuaia,Argentina,-54.80,-68.30,South America,,hard
+Christchurch,New Zealand,-43.53,172.64,Oceania,,hard
+Cairns,Australia,-16.92,145.77,Oceania,,hard
+Canberra,Australia,-35.28,149.13,Oceania,,hard
+Port Moresby,Papua New Guinea,-9.44,147.18,Oceania,,hard
+Nouméa,New Caledonia,-22.27,166.46,Oceania,,hard
+Apia,Samoa,-13.83,-171.77,Oceania,,hard
+Guam,Guam,13.47,144.75,Oceania,,hard
+San Jose,USA,37.34,-121.89,North America,CA,easy

@@ -30,7 +30,8 @@
 header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
 h1{font-weight:700;font-size:44px;line-height:1.05;margin:6px 0 0;text-wrap:balance}
 .sub{color:var(--muted);font-size:14px;margin-top:6px}
-.modes{display:flex;gap:6px;flex-wrap:wrap}
+.modes{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;gap:6px;padding-right:12px;margin-right:6px;border-right:1px solid var(--line)}
 .ghosticon{display:inline-flex;align-items:center;gap:6px;background:transparent}
 .ghosticon svg{width:16px;height:16px}
 /* Spotlight tour */
@@ -154,6 +155,10 @@ footer{font-size:12px;color:var(--muted);max-width:65ch}
       <div class="sub" id="sub">iCHARM daily climate puzzle</div>
     </div>
     <div class="modes">
+      <div class="seg" role="group" aria-label="Difficulty">
+        <button id="dEasy" class="on" title="150 well-known cities">Easy</button>
+        <button id="dHard" title="Every city in the game">Hard</button>
+      </div>
       <button id="mDaily" class="on">Daily</button>
       <button id="mPractice">Practice</button>
       <button id="howTo" class="ghosticon" aria-label="How to play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>How to play</button>
@@ -285,7 +290,11 @@ function setupOrder(){
   order=shuffle(all.slice(0,ORIGINAL),20261119);
   if(C.length>ORIGINAL)order=[...order.slice(0,LOCKED),...shuffle([...order.slice(LOCKED),...all.slice(ORIGINAL)],20261211)];
   dailyIdx=order[((dayNum-1)%C.length+C.length)%C.length];
+  // Easy has its own daily order, drawn only from cities tagged tier "easy" in cities.json.
+  easyOrder=shuffle(C.map((_,i)=>i).filter(i=>C[i].tier==="easy"),20261210);
 }
+let easyOrder=[];
+function dailyFor(){const o=diff==="hard"?order:easyOrder;return o[((dayNum-1)%o.length+o.length)%o.length]}
 function hav(a,b){const R=6371,r=x=>x*Math.PI/180,dl=r(b.lat-a.lat),dn=r(b.lon-a.lon);const h=Math.sin(dl/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
 function bearing(a,b){const r=x=>x*Math.PI/180,y=Math.sin(r(b.lon-a.lon))*Math.cos(r(b.lat)),x=Math.cos(r(a.lat))*Math.sin(r(b.lat))-Math.sin(r(a.lat))*Math.cos(r(b.lat))*Math.cos(r(b.lon-a.lon));return(Math.atan2(y,x)*180/Math.PI+360)%360}
 const ARROWS=["⬆️","↗️","➡️","↘️","⬇️","↙️","⬅️","↖️"];   // used only in the shared text result
@@ -299,15 +308,23 @@ const proxColor=p=>p===100?"var(--good)":p>=85?"var(--warn)":"var(--bad)";
 const proxEmoji=p=>p===100?"🟩":p>=85?"🟨":p>=60?"🟧":"🟥";
 
 let units="C", mode="daily", S, overlay=null;
+// Difficulty. Easy: answers AND the guess list come from the 150 "easy" cities. Hard: every city.
+// Hard keeps the original storage keys, so earlier daily progress and stats carry over to Hard.
+let diff=store.get("cm-diff")==="hard"?"hard":"easy", POOL=[];
+const DIFF=()=>diff==="hard"?"Hard":"Easy";
+const dailyKey=()=>diff==="hard"?"cm-daily-v2":"cm-daily-easy";
+const statsKey=()=>diff==="hard"?"cm-stats":"cm-stats-easy";
+function setPool(){POOL=diff==="hard"?C.map((_,i)=>i):C.map((_,i)=>i).filter(i=>C[i].tier==="easy")}
 
 function fresh(idx){return{idx,guesses:[],done:false,won:false}}
 function load(){
-  if(mode==="daily"){const sv=store.get("cm-daily-v2");S=(sv&&sv.day===dayNum)?sv.s:fresh(dailyIdx)}
+  setPool();
+  if(mode==="daily"){const sv=store.get(dailyKey());S=(sv&&sv.day===dayNum)?sv.s:fresh(dailyFor())}
   else S=fresh(randIdx());
   overlay=S.guesses.length?S.guesses[S.guesses.length-1]:null; render();
 }
-function randIdx(){let i;do{i=Math.floor(Math.random()*C.length)}while(S&&i===S.idx);return i}
-function save(){if(mode==="daily")store.set("cm-daily-v2",{day:dayNum,s:S})}
+function randIdx(){let i;do{i=POOL[Math.floor(Math.random()*POOL.length)]}while(S&&i===S.idx&&POOL.length>1);return i}
+function save(){if(mode==="daily")store.set(dailyKey(),{day:dayNum,s:S})}
 
 const T=c=>units==="C"?c:c*9/5+32, P=m=>units==="C"?m:m/25.4;
 const tU=()=>units==="C"?"°C":"°F", pU=()=>units==="C"?"mm":"in";
@@ -435,7 +452,7 @@ function drawResult(){
   $("rTitle").textContent=S.won?`${tg.name} in ${S.guesses.length}/${MAXG}`:`It was ${tg.name}, ${tg.country}`;
   const dry=tg.p.indexOf(Math.min(...tg.p)),wet=tg.p.indexOf(Math.max(...tg.p));
   $("rText").textContent=`${KOPPEN[tg.k]} (${tg.k}). Wettest month: ${"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[wet]}; driest: ${"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[dry]}. Seasonal swing of ${(Math.max(...tg.t)-Math.min(...tg.t)).toFixed(1)} °C.`;
-  if(mode==="daily"){const st=store.get("cm-stats")||{};$("tally").innerHTML=`<span><b>${st.played||0}</b>Played</span><span><b>${st.played?Math.round(100*(st.wins||0)/st.played):0}%</b>Solved</span><span><b>${st.streak||0}</b>Streak</span><span><b>${st.best||0}</b>Best streak</span>`}
+  if(mode==="daily"){const st=store.get(statsKey())||{};$("tally").innerHTML=`<span><b>${st.played||0}</b>Played</span><span><b>${st.played?Math.round(100*(st.wins||0)/st.played):0}%</b>Solved</span><span><b>${st.streak||0}</b>Streak</span><span><b>${st.best||0}</b>Best streak</span>`}
   else $("tally").innerHTML="";
 }
 
@@ -466,13 +483,13 @@ async function drawCard(){
   x.fillStyle=gr;x.fillText("iCHARM",L,160);
   x.fillStyle=col.line;x.fillRect(L+wmW+24,120,2,48);
   x.fillStyle=col.muted;x.font=F(500,34);x.fillText("Games",L+wmW+50,157);
-  x.textAlign="right";x.fillText(mode==="daily"?`Daily #${dayNum}`:"Practice round",R,157);x.textAlign="left";
+  x.textAlign="right";x.fillText(`${DIFF()} · ${mode==="daily"?`Daily #${dayNum}`:"Practice"}`,R,157);x.textAlign="left";
   // title + score
   x.fillStyle=col.ink;x.font=F(700,78);x.fillText("Climograph Match",L,282);
   x.font=F(700,56);
   if(S.won){x.fillStyle=col.ink;x.fillText(`Solved in ${n}/${MAXG}`,L,372)}
   else{x.fillStyle=col.muted;x.fillText(`X/${MAXG} · stumped`,L,372)}
-  if(mode==="daily"){const st=store.get("cm-stats")||{};x.textAlign="right";x.fillStyle=col.muted;x.font=F(500,30);
+  if(mode==="daily"){const st=store.get(statsKey())||{};x.textAlign="right";x.fillStyle=col.muted;x.font=F(500,30);
     x.fillText(`Streak ${st.streak||0}  ·  Best ${st.best||0}`,R,368);x.textAlign="left"}
   // guess rows: proximity bar, percent, direction arrow (no names)
   const top=420, rh=64, gap=12, barX=L+70, pctX=R-110, barW=pctX-barX-130;
@@ -500,11 +517,11 @@ async function drawCard(){
   return new Promise(r=>cv.toBlob(r,"image/png"));
 }
 function cardBlob(){
-  const key=[mode,dayNum,S.idx,S.guesses.join(","),S.won].join("|");
+  const key=[diff,mode,dayNum,S.idx,S.guesses.join(","),S.won].join("|");
   if(key!==cardKey){cardKey=key;cardBlobP=drawCard()}
   return cardBlobP;
 }
-const cardName=()=>mode==="daily"?`climograph-match-${dayNum}.png`:"climograph-match-practice.png";
+const cardName=()=>mode==="daily"?`climograph-match-${diff}-${dayNum}.png`:`climograph-match-${diff}-practice.png`;
 // Render the card in the background as soon as the game ends, so Copy/Share/Download are instant.
 function updateCardPreview(){if(S.done)cardBlob()}
 (function(){
@@ -532,7 +549,7 @@ function updateCardPreview(){if(S.done)cardBlob()}
 // ---- Spotlight tour: dims the page and highlights the real parts of the game, one stop at a time ----
 const TOUR=[
   {t:()=>[document.querySelector("header h1")],title:"Guess the city from its climate",
-   body:"<p>Each puzzle hides a real city. Your only clue is its <b>climograph</b>, a chart of its average weather through the year.</p><p>You have <b>6 guesses</b>. A new city appears every day, or play unlimited rounds in <b>Practice</b>.</p>"},
+   body:"<p>Each puzzle hides a real city. Your only clue is its <b>climograph</b>, a chart of its average weather through the year.</p><p>You have <b>6 guesses</b>. A new city appears every day, or play unlimited rounds in <b>Practice</b>.</p><p><b>Easy</b> uses 150 well-known cities. <b>Hard</b> uses every city in the game.</p>"},
   {t:()=>[$("chart").closest("section")],title:"Read the climograph",
    body:"<p><b>Blue bars</b> are monthly rain and snow. The <b>coral line</b> is temperature.</p><ul><li>Warmest in July? Northern Hemisphere. Warmest in January? Southern.</li><li>A nearly flat line means the tropics.</li><li>Months with almost no rain point to a desert or a dry season.</li></ul>"},
   {t:()=>[$("form").closest("section")],title:"Make a guess",
@@ -631,7 +648,8 @@ $("tour").addEventListener("keydown",e=>{
 });
 
 function render(){
-  $("sub").textContent=mode==="daily"?`iCHARM daily climate puzzle · #${dayNum}`:"Practice · unlimited random cities";
+  $("sub").textContent=mode==="daily"?`iCHARM daily climate puzzle · ${DIFF()} #${dayNum}`:`Practice · ${DIFF()} · unlimited random cities`;
+  $("dEasy").className=diff==="easy"?"on":"";$("dHard").className=diff==="hard"?"on":"";
   $("mDaily").className=mode==="daily"?"on":"";$("mPractice").className=mode==="practice"?"on":"";
   $("uC").className=units==="C"?"on":"";$("uF").className=units==="F"?"on":"";
   drawChart();drawHint();drawRows();drawMap();drawResult();
@@ -639,14 +657,14 @@ function render(){
 
 function finish(won){
   S.done=true;S.won=won;
-  if(mode==="daily"){const st=store.get("cm-stats")||{played:0,wins:0,streak:0,best:0,last:null};
-    if(st.last!==dayNum){st.played++;if(won){st.wins++;st.streak=st.last===dayNum-1?st.streak+1:1;st.best=Math.max(st.best,st.streak)}else st.streak=0;st.last=dayNum;store.set("cm-stats",st)}}
+  if(mode==="daily"){const st=store.get(statsKey())||{played:0,wins:0,streak:0,best:0,last:null};
+    if(st.last!==dayNum){st.played++;if(won){st.wins++;st.streak=st.last===dayNum-1?st.streak+1:1;st.best=Math.max(st.best,st.streak)}else st.streak=0;st.last=dayNum;store.set(statsKey(),st)}}
 }
 
 function submit(name){
   if(S.done)return;
-  const q=name.trim().toLowerCase(), i=C.findIndex(c=>c.name.toLowerCase()===q);
-  if(i<0){$("msg").textContent=`Pick a city from the list, or press Browse to see all ${C.length}.`;return}
+  const q=name.trim().toLowerCase(), j=POOL.find(k=>C[k].name.toLowerCase()===q), i=j===undefined?-1:j;
+  if(i<0){$("msg").textContent=`Pick a city from the list, or press Browse to see all ${POOL.length}.`;return}
   if(S.guesses.includes(i)){$("msg").textContent=`You already guessed ${C[i].name}.`;return}
   $("msg").textContent="";S.guesses.push(i);overlay=i;
   if(i===S.idx)finish(true);else if(S.guesses.length>=MAXG)finish(false);
@@ -660,7 +678,7 @@ function norm(s){return s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase()}
 function showSugg(){
   const q=norm($("guess").value.trim());
   // Empty box: browse everything. Otherwise match city, country or continent.
-  matches=C.map((c,i)=>i).filter(i=>!S.guesses.includes(i)).filter(i=>!q||norm(C[i].name).includes(q)||norm(C[i].country).includes(q)||norm(C[i].cont).startsWith(q)||stateMatch(C[i],q));
+  matches=POOL.filter(i=>!S.guesses.includes(i)).filter(i=>!q||norm(C[i].name).includes(q)||norm(C[i].country).includes(q)||norm(C[i].cont).startsWith(q)||stateMatch(C[i],q));
   matches.sort((a,b)=>CONTS.indexOf(C[a].cont)-CONTS.indexOf(C[b].cont)||C[a].country.localeCompare(C[b].country)||stName(C[a]).localeCompare(stName(C[b]))||C[a].name.localeCompare(C[b].name));
   // A full city name wins over partial matches (Jackson vs Jacksonville). Exact accents win first (San Jose, CA vs San José, Costa Rica).
   const raw=$("guess").value.trim().toLowerCase();
@@ -691,6 +709,9 @@ $("guess").addEventListener("keydown",e=>{
 });
 $("form").addEventListener("submit",e=>{e.preventDefault();if(matches.length)submit(C[matches[sel]].name);else submit($("guess").value)});
 
+function setDiff(d){if(d===diff)return;diff=d;store.set("cm-diff",d);$("msg").textContent="";hideSugg();load()}
+$("dEasy").onclick=()=>setDiff("easy");
+$("dHard").onclick=()=>setDiff("hard");
 $("mDaily").onclick=()=>{mode="daily";load()};
 $("mPractice").onclick=()=>{mode="practice";load()};
 $("next").onclick=()=>load();
@@ -699,7 +720,7 @@ $("uF").onclick=()=>{units="F";render()};
 function shareText(){
   const tg=C[S.idx];
   const line=S.guesses.map(g=>{const d=hav(C[g],tg);return proxEmoji(prox(d))+(g===S.idx?"🎯":ARROWS[Math.round(bearing(C[g],tg)/45)%8])}).join("\n");
-  return `iCHARM Climograph Match ${mode==="daily"?"#"+dayNum:"(practice)"} ${S.won?S.guesses.length:"X"}/${MAXG}\n${line}\n${GAME_URL}`;
+  return `iCHARM Climograph Match ${DIFF()} ${mode==="daily"?"#"+dayNum:"(practice)"} ${S.won?S.guesses.length:"X"}/${MAXG}\n${line}\n${GAME_URL}`;
 }
 const DATA_URL="../../data/cities.json";
 fetch(DATA_URL).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
