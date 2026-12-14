@@ -151,6 +151,10 @@ h1{font-weight:700;font-size:44px;line-height:1.05;margin:6px 0 0;text-wrap:bala
 #map:focus{outline:none}
 #map.globe:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:50%}
 #map.globe text{font-size:12px}
+/* Zoomed globe fills a square frame, so give it a rounded border */
+#map.globe.zoomed{border:1px solid var(--line);border-radius:var(--radius-sm)}
+#map.globe.zoomed:focus-visible{border-radius:var(--radius-sm)}
+
 #map .sea{fill:url(#seaG);stroke:var(--line)}
 #map .grat{fill:none;stroke:rgba(255,255,255,.07);stroke-width:.6}
 #map .route{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:6 5;opacity:.85}
@@ -260,14 +264,14 @@ footer{font-size:12px;color:var(--muted);max-width:65ch}
   <section class="card">
     <div class="cardhead"><span class="label">Your guesses</span>
       <div class="legend">
-        <span class="unit"><button id="vGlobe">Globe</button><button id="vFlat">Flat</button></span>
         <button id="recenter" class="mini">Recenter</button>
       </div>
     </div>
-    <svg id="map" viewBox="0 0 500 500" role="img" aria-label="Map of your guesses. When the globe is shown, drag or use arrow keys to rotate it.">
+    <svg id="map" viewBox="0 0 500 500" role="img" aria-label="Globe of your guesses. Drag or use arrow keys to rotate it, and plus or minus to zoom.">
       <defs><radialGradient id="seaG" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="var(--sea-hi)"/><stop offset="1" stop-color="var(--sea)"/></radialGradient></defs>
       <g id="mapG"></g>
     </svg>
+
     <p class="mapnote" id="mapNote">Drag to spin</p>
   </section>
   </aside>
@@ -433,33 +437,35 @@ function drawRows(){
   document.querySelectorAll(".row[data-g]").forEach(r=>{const f=()=>{overlay=+r.dataset.g;drawChart();drawRows()};r.onclick=f;r.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}}});
 }
 
-// ---- Map of guesses: globe (default) or flat ----
+// ---- Map of guesses: a globe you can spin and zoom ----
 const DEFAULT_ROT=[100,-30];              // d3 rotate = [-lon,-lat]; starts centered on North America
 const GLOBE_R=238, reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let mapView=store.get("cm-mapview")==="flat"?"flat":"globe", LAND=null, GRAT=d3.geoGraticule10();
-let rot=DEFAULT_ROT.slice(), mapFocus, anim=0, paintQueued=false;
-const rotFor=f=>f==null?DEFAULT_ROT.slice():[-C[f].lon,-C[f].lat];
+let LAND=null, GRAT=d3.geoGraticule10();
+// Globe zoom: 1 = whole globe. US Only opens zoomed on the lower 48.
+const ZMIN=1, ZMAX=5, US_VIEW={rot:[98,-39],z:2.6};
+const clampZ=v=>Math.max(ZMIN,Math.min(ZMAX,v));
+let rot=DEFAULT_ROT.slice(), zoom=1, mapFocus, anim=0, paintQueued=false;
+const homeView=()=>diff==="us"?{rot:US_VIEW.rot.slice(),z:US_VIEW.z}:{rot:DEFAULT_ROT.slice(),z:1};
+const rotFor=f=>f==null?homeView().rot:[-C[f].lon,-C[f].lat];
+{const h=homeView();rot=h.rot;zoom=h.z}
 function proj(){
-  return mapView==="globe"
-    ?d3.geoOrthographic().scale(GLOBE_R).translate([250,250]).rotate(rot).precision(.3)
-    :d3.geoEquirectangular().scale(1000/(2*Math.PI)).translate([500,250]).precision(.3);
+  return d3.geoOrthographic().scale(GLOBE_R*zoom).translate([250,250]).rotate(rot).precision(.3);
 }
 function drawMap(){
-  const g=mapView==="globe", svg=$("map");
-  svg.setAttribute("viewBox",g?"0 0 500 500":"0 20 1000 420");
-  svg.classList.toggle("globe",g); svg.tabIndex=g?0:-1;
-  $("vGlobe").className=g?"on":"";$("vFlat").className=g?"":"on";
+  const g=true, svg=$("map");
+  svg.classList.add("globe"); svg.tabIndex=0;
   $("recenter").hidden=!g;
-  $("mapNote").textContent=g?"Drag to spin":"Numbers mark guess order";
+  $("mapNote").textContent="Drag to spin";
   const f=S.done?S.idx:(S.guesses.length?S.guesses[S.guesses.length-1]:null);
   if(f!==mapFocus){mapFocus=f;if(g){spinTo(rotFor(f));return}}
   paint();
 }
 function paint(){
   if(!LAND)return;
-  const g=mapView==="globe", p=proj(), path=d3.geoPath(p), r=g?11:12;
+  const g=true, p=proj(), path=d3.geoPath(p), r=11;
   const ctr=[-rot[0],-rot[1]], vis=c=>!g||d3.geoDistance([c.lon,c.lat],ctr)<Math.PI/2-.03;
-  let s=g?`<circle class="sea" cx="250" cy="250" r="${GLOBE_R}"/><path class="grat" d="${path(GRAT)}"/>`:"";
+  $("map").classList.toggle("zoomed",g&&zoom>1.02);
+  let s=g?`<circle class="sea" cx="250" cy="250" r="${GLOBE_R*zoom}"/><path class="grat" d="${path(GRAT)}"/>`:"";
   s+=`<path class="land" d="${path(LAND)}"/>`;
   const tg=C[S.idx];
   if(S.done)S.guesses.forEach(i=>{if(i===S.idx)return;const d=path({type:"LineString",coordinates:[[C[i].lon,C[i].lat],[tg.lon,tg.lat]]});if(d)s+=`<path class="route" d="${d}"/>`});
@@ -468,28 +474,53 @@ function paint(){
   $("mapG").innerHTML=s;
 }
 function queuePaint(){if(paintQueued)return;paintQueued=true;requestAnimationFrame(()=>{paintQueued=false;paint()})}
-function spinTo(t){
+// Spin (and optionally zoom) the globe to rotation t and zoom tz; zoom stays put when tz is omitted.
+function spinTo(t,tz=zoom){
   cancelAnimationFrame(anim);
-  const s0=rot.slice(), dl=((t[0]-s0[0])%360+540)%360-180, dp=t[1]-s0[1];
-  if(reduceMotion||!LAND||(Math.abs(dl)<.5&&Math.abs(dp)<.5)){rot=[s0[0]+dl,t[1]];paint();return}
+  const s0=rot.slice(), z0=zoom, dl=((t[0]-s0[0])%360+540)%360-180, dp=t[1]-s0[1], dz=Math.log(tz/z0);
+  if(reduceMotion||!LAND||(Math.abs(dl)<.5&&Math.abs(dp)<.5&&Math.abs(dz)<.01)){rot=[s0[0]+dl,t[1]];zoom=tz;paint();return}
   const t0=performance.now(), D=800, ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
-  const step=now=>{const k=Math.min(1,(now-t0)/D),e=ease(k);rot=[s0[0]+dl*e,s0[1]+dp*e];paint();if(k<1)anim=requestAnimationFrame(step)};
+  const step=now=>{const k=Math.min(1,(now-t0)/D),e=ease(k);rot=[s0[0]+dl*e,s0[1]+dp*e];zoom=z0*Math.exp(dz*e);paint();if(k<1)anim=requestAnimationFrame(step)};
   anim=requestAnimationFrame(step);
 }
 (function(){
-  const svg=$("map"); let last=null;
+  const svg=$("map"); let last=null; const pts=new Map(); let pinch=null;
   const clampLat=v=>Math.max(-90,Math.min(90,v));
-  svg.addEventListener("pointerdown",e=>{if(mapView!=="globe")return;cancelAnimationFrame(anim);last=[e.clientX,e.clientY];svg.setPointerCapture(e.pointerId);svg.classList.add("drag")});
-  svg.addEventListener("pointermove",e=>{if(!last)return;
-    const k=180/(Math.PI*GLOBE_R)*(500/svg.getBoundingClientRect().width);
+  // Screen point -> viewBox (500 x 500) coordinates
+  const toVB=(cx,cy)=>{const b=svg.getBoundingClientRect();return[(cx-b.left)*500/b.width,(cy-b.top)*500/b.height]};
+  // Zoom by factor f, keeping the place under viewBox point a (default: centre) where it is
+  function zoomBy(f,a=[250,250]){
+    const nz=clampZ(zoom*f); if(Math.abs(nz-zoom)<1e-6)return;
+    const g1=proj().invert(a); zoom=nz;
+    if(g1&&isFinite(g1[0])&&(a[0]!==250||a[1]!==250)){
+      for(let n=0;n<2;n++){const g2=proj().invert(a);if(!g2||!isFinite(g2[0]))break;
+        const dLon=((g1[0]-g2[0])%360+540)%360-180;rot=[rot[0]-dLon,clampLat(rot[1]-(g1[1]-g2[1]))]}
+    }
+    queuePaint();
+  }
+  svg.addEventListener("pointerdown",e=>{cancelAnimationFrame(anim);svg.setPointerCapture(e.pointerId);
+    pts.set(e.pointerId,[e.clientX,e.clientY]);
+    if(pts.size===2){const[a,b]=[...pts.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);last=null;svg.classList.remove("drag")}
+    else{last=[e.clientX,e.clientY];svg.classList.add("drag")}});
+  svg.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
+    if(pinch&&pts.size===2){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);
+      if(d>0){zoomBy(d/pinch,toVB((a[0]+b[0])/2,(a[1]+b[1])/2));pinch=d}return}
+    if(!last)return;
+    const k=180/(Math.PI*GLOBE_R*zoom)*(500/svg.getBoundingClientRect().width);
     rot=[rot[0]+(e.clientX-last[0])*k,clampLat(rot[1]-(e.clientY-last[1])*k)];last=[e.clientX,e.clientY];queuePaint()});
-  const up=()=>{last=null;svg.classList.remove("drag")};
+  const up=e=>{pts.delete(e.pointerId);pinch=null;
+    if(pts.size===1){last=[...pts.values()][0];svg.classList.add("drag")}else{last=null;svg.classList.remove("drag")}};
   svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up);
-  svg.addEventListener("keydown",e=>{if(mapView!=="globe")return;const m={ArrowLeft:[10,0],ArrowRight:[-10,0],ArrowUp:[0,-10],ArrowDown:[0,10]}[e.key];
-    if(!m)return;e.preventDefault();cancelAnimationFrame(anim);rot=[rot[0]+m[0],clampLat(rot[1]+m[1])];paint()});
-  $("vGlobe").onclick=()=>{if(mapView==="globe")return;mapView="globe";store.set("cm-mapview","globe");rot=rotFor(mapFocus);drawMap()};
-  $("vFlat").onclick=()=>{if(mapView==="flat")return;mapView="flat";store.set("cm-mapview","flat");cancelAnimationFrame(anim);drawMap()};
-  $("recenter").onclick=()=>spinTo(rotFor(mapFocus));
+  // Mouse wheel and trackpad pinch (which arrives as a wheel event with ctrlKey) zoom toward the cursor
+  svg.addEventListener("wheel",e=>{e.preventDefault();cancelAnimationFrame(anim);
+    const dy=e.deltaMode===1?e.deltaY*16:e.deltaY;zoomBy(Math.exp(-dy*(e.ctrlKey?.01:.0018)),toVB(e.clientX,e.clientY))},{passive:false});
+  svg.addEventListener("keydown",e=>{
+    if(e.key==="+"||e.key==="="){e.preventDefault();cancelAnimationFrame(anim);zoomBy(1.4);return}
+    if(e.key==="-"||e.key==="_"){e.preventDefault();cancelAnimationFrame(anim);zoomBy(1/1.4);return}
+    const m={ArrowLeft:[10,0],ArrowRight:[-10,0],ArrowUp:[0,-10],ArrowDown:[0,10]}[e.key];
+    if(!m)return;e.preventDefault();cancelAnimationFrame(anim);rot=[rot[0]+m[0]/zoom,clampLat(rot[1]+m[1]/zoom)];paint()});
+
+  $("recenter").onclick=()=>spinTo(rotFor(mapFocus),homeView().z);
   fetch("../../data/land-110m.geojson").then(r=>r.json()).then(j=>{LAND=j;if(S)paint()}).catch(()=>{});
 })();
 
@@ -790,7 +821,10 @@ $("guess").addEventListener("keydown",e=>{
 });
 $("form").addEventListener("submit",e=>{e.preventDefault();if(matches.length)submit(C[matches[sel]].name,matches[sel]);else submit($("guess").value)});
 
-function setDiff(d){if(d===diff)return;diff=d;store.set("cm-diff",d);$("msg").textContent="";hideSugg();load()}
+function setDiff(d){if(d===diff)return;const wasUS=diff==="us";diff=d;store.set("cm-diff",d);$("msg").textContent="";hideSugg();
+  // Entering or leaving US Only resets the globe to that pool's starting view
+  if(wasUS||d==="us"){const h=homeView();rot=h.rot;zoom=h.z;mapFocus=undefined}
+  load()}
 // US Only and Capital Cities have no daily, so pressing Daily from one of them switches to Easy.
 $("mDaily").onclick=()=>{mode="daily";if(practiceOnly()){diff="easy";store.set("cm-diff","easy");$("msg").textContent="";hideSugg()}load()};
 // ---- City pool dropdown ----
