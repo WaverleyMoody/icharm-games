@@ -521,7 +521,8 @@
 92.0
 ],
 "state": "DC",
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Boston",
@@ -1773,7 +1774,8 @@
 88.0,
 86.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Winnipeg",
@@ -1917,7 +1919,8 @@
 37.0,
 18.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Guadalajara",
@@ -2097,7 +2100,8 @@
 39.0,
 28.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "San Juan",
@@ -2169,7 +2173,8 @@
 84.0,
 49.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Panama City",
@@ -2205,7 +2210,8 @@
 251.0,
 113.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "San José",
@@ -2241,7 +2247,8 @@
 319.0,
 178.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Bogotá",
@@ -2277,7 +2284,8 @@
 139.0,
 88.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Medellín",
@@ -2349,7 +2357,8 @@
 188.0,
 71.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Quito",
@@ -2385,7 +2394,8 @@
 290.0,
 295.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Lima",
@@ -2421,7 +2431,8 @@
 10.0,
 14.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Cusco",
@@ -2565,7 +2576,8 @@
 237.0,
 251.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Rio de Janeiro",
@@ -2673,7 +2685,8 @@
 103.0,
 75.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Buenos Aires",
@@ -2709,7 +2722,8 @@
 98.0,
 90.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Santiago",
@@ -2745,7 +2759,8 @@
 18.0,
 7.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Punta Arenas",
@@ -2817,7 +2832,8 @@
 121.0,
 133.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "London",
@@ -2853,7 +2869,8 @@
 67.0,
 62.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Manchester",
@@ -2961,7 +2978,8 @@
 91.0,
 82.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Paris",
@@ -2997,7 +3015,8 @@
 63.0,
 74.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Nice",
@@ -3105,7 +3124,8 @@
 57.0,
 47.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Barcelona",
@@ -3213,7 +3233,8 @@
 88.0,
 83.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Rome",
@@ -3249,7 +3270,8 @@
 132.0,
 98.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Milan",
@@ -3429,7 +3451,8 @@
 48.0,
 62.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Dubrovnik",
@@ -3501,7 +3524,8 @@
 68.0,
 76.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Brussels",
@@ -3537,7 +3561,8 @@
 70.0,
 80.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Berlin",
@@ -3573,7 +3598,8 @@
 47.0,
 53.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Hamburg",
@@ -3789,7 +3815,8 @@
 48.0,
 44.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Prague",
@@ -3825,7 +3852,8 @@
 46.0,
 47.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Budapest",
@@ -3861,7 +3889,8 @@
 54.0,
 48.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Warsaw",
@@ -3897,7 +3926,8 @@
 46.0,
 49.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Kraków",
@@ -3969,7 +3999,8 @@
 56.0,
 59.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Oslo",
@@ -4005,7 +4036,8 @@
 98.0,
 76.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Stockholm",
@@ -4041,7 +4073,8 @@
 53.0,
 52.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Helsinki",
@@ -4077,7 +4110,8 @@
 67.0,
 65.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Bucharest",
@@ -4113,7 +4147,8 @@
 48.0,
 48.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Istanbul",
@@ -4185,7 +4220,8 @@
 48.0,
 51.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Moscow",
@@ -4221,7 +4257,8 @@
 51.0,
 47.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Saint Petersburg",
@@ -4293,7 +4330,8 @@
 3.0,
 3.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Alexandria",
@@ -4437,7 +4475,8 @@
 52.0,
 52.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Dakar",
@@ -4473,7 +4512,8 @@
 0.0,
 1.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Timbuktu",
@@ -4545,7 +4585,8 @@
 53.0,
 30.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Lagos",
@@ -4617,7 +4658,8 @@
 0.0,
 0.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Addis Ababa",
@@ -4653,7 +4695,8 @@
 12.0,
 8.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Nairobi",
@@ -4689,7 +4732,8 @@
 94.0,
 54.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Kinshasa",
@@ -4725,7 +4769,8 @@
 193.0,
 166.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Dar es Salaam",
@@ -4797,7 +4842,8 @@
 45.0,
 39.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Antananarivo",
@@ -4833,7 +4879,8 @@
 85.0,
 189.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Johannesburg",
@@ -4941,7 +4988,8 @@
 41.0,
 58.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Tel Aviv",
@@ -5013,7 +5061,8 @@
 82.0,
 138.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Amman",
@@ -5049,7 +5098,8 @@
 18.0,
 30.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Baghdad",
@@ -5085,7 +5135,8 @@
 24.0,
 24.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Riyadh",
@@ -5121,7 +5172,8 @@
 12.0,
 10.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Doha",
@@ -5157,7 +5209,8 @@
 8.0,
 15.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Dubai",
@@ -5229,7 +5282,8 @@
 48.0,
 46.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Kabul",
@@ -5265,7 +5319,8 @@
 26.0,
 26.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Karachi",
@@ -5373,7 +5428,8 @@
 6.0,
 7.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Mumbai",
@@ -5553,7 +5609,8 @@
 30.0,
 26.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Dhaka",
@@ -5589,7 +5646,8 @@
 26.0,
 11.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Colombo",
@@ -5625,7 +5683,8 @@
 314.0,
 169.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Almaty",
@@ -5805,7 +5864,8 @@
 9.0,
 5.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Lhasa",
@@ -5877,7 +5937,8 @@
 15.0,
 4.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Harbin",
@@ -6201,7 +6262,8 @@
 47.0,
 26.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Seoul",
@@ -6237,7 +6299,8 @@
 49.0,
 25.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Busan",
@@ -6309,7 +6372,8 @@
 93.0,
 61.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Osaka",
@@ -6489,7 +6553,8 @@
 60.0,
 38.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Ho Chi Minh City",
@@ -6597,7 +6662,8 @@
 45.0,
 11.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Phnom Penh",
@@ -6633,7 +6699,8 @@
 84.0,
 30.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Kuala Lumpur",
@@ -6669,7 +6736,8 @@
 379.0,
 284.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Singapore",
@@ -6705,7 +6773,8 @@
 287.0,
 275.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Manila",
@@ -6741,7 +6810,8 @@
 84.0,
 111.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Jakarta",
@@ -6777,7 +6847,8 @@
 226.0,
 274.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Bali",
@@ -7173,7 +7244,8 @@
 74.0,
 70.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Suva",
@@ -7209,7 +7281,8 @@
 140.0,
 216.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Papeete",
@@ -9931,7 +10004,8 @@
 29.0,
 9.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "San Salvador",
@@ -9967,7 +10041,8 @@
 51.0,
 9.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Tegucigalpa",
@@ -10003,7 +10078,8 @@
 52.0,
 13.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Managua",
@@ -10039,7 +10115,8 @@
 109.0,
 16.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Belize City",
@@ -10111,7 +10188,8 @@
 92.0,
 55.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Nassau",
@@ -10147,7 +10225,8 @@
 80.0,
 47.0
 ],
-"tier": "easy"
+"tier": "easy",
+"capital": true
 },
 {
 "name": "Port-au-Prince",
@@ -10183,7 +10262,8 @@
 107.0,
 41.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Bridgetown",
@@ -10219,7 +10299,8 @@
 150.0,
 64.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Punta Cana",
@@ -11047,7 +11128,8 @@
 75.0,
 92.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Cologne",
@@ -11227,7 +11309,8 @@
 127.0,
 95.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Zagreb",
@@ -11263,7 +11346,8 @@
 85.0,
 72.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Split",
@@ -11335,7 +11419,8 @@
 99.0,
 107.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Belgrade",
@@ -11371,7 +11456,8 @@
 52.0,
 56.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Sofia",
@@ -11407,7 +11493,8 @@
 40.0,
 50.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Gdańsk",
@@ -11479,7 +11566,8 @@
 52.0,
 57.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Riga",
@@ -11515,7 +11603,8 @@
 69.0,
 59.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Tallinn",
@@ -11551,7 +11640,8 @@
 60.0,
 58.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Bergen",
@@ -11695,7 +11785,8 @@
 75.0,
 79.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Odesa",
@@ -11803,7 +11894,8 @@
 52.0,
 49.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Sochi",
@@ -11875,7 +11967,8 @@
 42.0,
 57.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Antalya",
@@ -11947,7 +12040,8 @@
 23.0,
 35.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Mecca",
@@ -12019,7 +12113,8 @@
 32.0,
 27.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Muscat",
@@ -12055,7 +12150,8 @@
 13.0,
 14.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Baku",
@@ -12091,7 +12187,8 @@
 47.0,
 37.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Tbilisi",
@@ -12127,7 +12224,8 @@
 47.0,
 34.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Yerevan",
@@ -12163,7 +12261,8 @@
 30.0,
 35.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Tashkent",
@@ -12199,7 +12298,8 @@
 59.0,
 65.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Samarkand",
@@ -12271,7 +12371,8 @@
 31.0,
 33.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Jaipur",
@@ -12451,7 +12552,8 @@
 231.0,
 215.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Hiroshima",
@@ -12919,7 +13021,8 @@
 94.0,
 85.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Tripoli",
@@ -12955,7 +13058,8 @@
 56.0,
 78.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Fez",
@@ -13063,7 +13167,8 @@
 2.0,
 0.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Freetown",
@@ -13099,7 +13204,8 @@
 109.0,
 33.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Monrovia",
@@ -13135,7 +13241,8 @@
 206.0,
 118.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Abidjan",
@@ -13207,7 +13314,8 @@
 11.0,
 1.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Kampala",
@@ -13243,7 +13351,8 @@
 185.0,
 139.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Kigali",
@@ -13279,7 +13388,8 @@
 138.0,
 101.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Mogadishu",
@@ -13315,7 +13425,8 @@
 74.0,
 32.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Mombasa",
@@ -13423,7 +13534,8 @@
 103.0,
 236.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Harare",
@@ -13459,7 +13571,8 @@
 87.0,
 188.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Windhoek",
@@ -13495,7 +13608,8 @@
 36.0,
 67.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Durban",
@@ -13639,7 +13753,8 @@
 194.0,
 165.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Georgetown",
@@ -13675,7 +13790,8 @@
 191.0,
 220.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Salvador",
@@ -13999,7 +14115,8 @@
 63.0,
 59.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Port Moresby",
@@ -14035,7 +14152,8 @@
 119.0,
 181.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Nouméa",
@@ -14107,7 +14225,8 @@
 283.0,
 357.0
 ],
-"tier": "hard"
+"tier": "hard",
+"capital": true
 },
 {
 "name": "Guam",
@@ -14181,6 +14300,2300 @@
 ],
 "state": "CA",
 "tier": "easy"
+},
+{
+"name": "Tirana",
+"country": "Albania",
+"lat": 41.33,
+"lon": 19.82,
+"continent": "Europe",
+"t": [
+6.2,
+7.5,
+10.3,
+13.6,
+17.9,
+21.9,
+24.3,
+24.5,
+20.4,
+16.3,
+11.8,
+7.4
+],
+"p": [
+106.0,
+110.0,
+117.0,
+106.0,
+87.0,
+50.0,
+34.0,
+34.0,
+99.0,
+121.0,
+146.0,
+139.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Saint John's",
+"country": "Antigua and Barbuda",
+"lat": 17.12,
+"lon": -61.84,
+"continent": "North America",
+"t": [
+25.1,
+24.8,
+24.9,
+25.4,
+26.2,
+26.9,
+27.0,
+27.3,
+27.3,
+27.1,
+26.5,
+25.7
+],
+"p": [
+45.0,
+33.0,
+33.0,
+45.0,
+75.0,
+63.0,
+91.0,
+111.0,
+140.0,
+145.0,
+115.0,
+71.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Manama",
+"country": "Bahrain",
+"lat": 26.23,
+"lon": 50.59,
+"continent": "Asia",
+"t": [
+17.3,
+17.8,
+20.4,
+24.3,
+29.0,
+32.0,
+33.5,
+33.9,
+32.5,
+29.5,
+24.5,
+19.7
+],
+"p": [
+17.0,
+11.0,
+11.0,
+4.0,
+1.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+13.0,
+16.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Belmopan",
+"country": "Belize",
+"lat": 17.25,
+"lon": -88.76,
+"continent": "North America",
+"t": [
+22.8,
+23.8,
+25.2,
+26.9,
+27.6,
+27.3,
+27.0,
+27.2,
+27.0,
+25.8,
+24.0,
+23.1
+],
+"p": [
+77.0,
+46.0,
+45.0,
+46.0,
+101.0,
+175.0,
+139.0,
+137.0,
+161.0,
+179.0,
+131.0,
+85.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Porto-Novo",
+"country": "Benin",
+"lat": 6.5,
+"lon": 2.6,
+"continent": "Africa",
+"t": [
+26.9,
+27.8,
+28.1,
+27.9,
+27.3,
+26.2,
+25.3,
+24.8,
+25.4,
+26.2,
+27.1,
+27.2
+],
+"p": [
+35.0,
+48.0,
+83.0,
+109.0,
+184.0,
+243.0,
+154.0,
+111.0,
+157.0,
+169.0,
+87.0,
+45.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Sucre",
+"country": "Bolivia",
+"lat": -19.03,
+"lon": -65.26,
+"continent": "South America",
+"t": [
+15.7,
+15.4,
+15.1,
+14.5,
+12.9,
+11.7,
+11.6,
+13.0,
+14.7,
+16.0,
+16.4,
+16.3
+],
+"p": [
+215.0,
+190.0,
+148.0,
+66.0,
+25.0,
+17.0,
+17.0,
+29.0,
+47.0,
+75.0,
+100.0,
+161.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Gaborone",
+"country": "Botswana",
+"lat": -24.65,
+"lon": 25.91,
+"continent": "Africa",
+"t": [
+25.2,
+24.9,
+23.2,
+20.0,
+16.3,
+13.2,
+12.9,
+16.3,
+21.0,
+23.8,
+24.5,
+25.1
+],
+"p": [
+94.0,
+87.0,
+63.0,
+32.0,
+15.0,
+9.0,
+3.0,
+4.0,
+11.0,
+35.0,
+72.0,
+91.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Bandar Seri Begawan",
+"country": "Brunei",
+"lat": 4.89,
+"lon": 114.94,
+"continent": "Asia",
+"t": [
+26.8,
+26.9,
+27.5,
+28.1,
+28.2,
+27.9,
+27.7,
+27.8,
+27.5,
+27.1,
+27.0,
+26.9
+],
+"p": [
+174.0,
+114.0,
+102.0,
+143.0,
+160.0,
+192.0,
+188.0,
+190.0,
+210.0,
+261.0,
+245.0,
+232.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Ouagadougou",
+"country": "Burkina Faso",
+"lat": 12.37,
+"lon": -1.53,
+"continent": "Africa",
+"t": [
+24.9,
+27.9,
+31.3,
+32.9,
+32.0,
+29.5,
+27.4,
+26.4,
+27.1,
+28.6,
+27.7,
+25.3
+],
+"p": [
+0.0,
+1.0,
+2.0,
+13.0,
+30.0,
+56.0,
+128.0,
+206.0,
+113.0,
+35.0,
+1.0,
+0.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Gitega",
+"country": "Burundi",
+"lat": -3.43,
+"lon": 29.92,
+"continent": "Africa",
+"t": [
+19.7,
+20.0,
+19.7,
+19.1,
+19.3,
+19.4,
+19.7,
+21.0,
+21.8,
+20.8,
+19.4,
+19.3
+],
+"p": [
+93.0,
+84.0,
+121.0,
+134.0,
+52.0,
+6.0,
+2.0,
+7.0,
+19.0,
+74.0,
+111.0,
+108.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Praia",
+"country": "Cabo Verde",
+"lat": 14.93,
+"lon": -23.51,
+"continent": "Africa",
+"t": [
+21.5,
+21.1,
+21.3,
+21.8,
+22.4,
+23.2,
+24.4,
+25.6,
+26.0,
+25.7,
+24.6,
+22.9
+],
+"p": [
+5.0,
+2.0,
+1.0,
+1.0,
+1.0,
+1.0,
+14.0,
+56.0,
+79.0,
+35.0,
+7.0,
+5.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Yaoundé",
+"country": "Cameroon",
+"lat": 3.87,
+"lon": 11.52,
+"continent": "Africa",
+"t": [
+23.9,
+24.7,
+24.5,
+24.0,
+23.7,
+23.0,
+22.3,
+22.2,
+22.5,
+22.6,
+23.0,
+23.5
+],
+"p": [
+47.0,
+61.0,
+136.0,
+177.0,
+181.0,
+162.0,
+132.0,
+133.0,
+195.0,
+254.0,
+181.0,
+61.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Bangui",
+"country": "Central African Republic",
+"lat": 4.36,
+"lon": 18.55,
+"continent": "Africa",
+"t": [
+26.5,
+27.8,
+27.7,
+27.2,
+26.8,
+26.0,
+25.3,
+25.0,
+25.1,
+25.1,
+25.5,
+25.9
+],
+"p": [
+12.0,
+27.0,
+92.0,
+116.0,
+110.0,
+92.0,
+116.0,
+164.0,
+165.0,
+197.0,
+109.0,
+18.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "N'Djamena",
+"country": "Chad",
+"lat": 12.11,
+"lon": 15.04,
+"continent": "Africa",
+"t": [
+24.0,
+27.2,
+31.5,
+34.2,
+33.6,
+31.6,
+28.6,
+26.8,
+27.9,
+29.6,
+27.9,
+24.6
+],
+"p": [
+0.0,
+0.0,
+0.0,
+4.0,
+19.0,
+35.0,
+111.0,
+192.0,
+82.0,
+15.0,
+0.0,
+0.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Brazzaville",
+"country": "Republic of the Congo",
+"lat": -4.27,
+"lon": 15.28,
+"continent": "Africa",
+"t": [
+25.5,
+25.9,
+26.3,
+26.1,
+25.7,
+24.2,
+23.5,
+24.2,
+25.6,
+25.8,
+25.3,
+25.2
+],
+"p": [
+126.0,
+111.0,
+117.0,
+149.0,
+82.0,
+7.0,
+2.0,
+7.0,
+21.0,
+123.0,
+193.0,
+166.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Yamoussoukro",
+"country": "Ivory Coast",
+"lat": 6.82,
+"lon": -5.28,
+"continent": "Africa",
+"t": [
+27.2,
+28.5,
+28.4,
+27.9,
+27.3,
+26.0,
+25.3,
+25.1,
+25.6,
+26.0,
+26.4,
+26.5
+],
+"p": [
+23.0,
+52.0,
+98.0,
+114.0,
+115.0,
+119.0,
+94.0,
+112.0,
+160.0,
+123.0,
+60.0,
+21.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Nicosia",
+"country": "Cyprus",
+"lat": 35.17,
+"lon": 33.35,
+"continent": "Europe",
+"t": [
+11.4,
+12.0,
+14.4,
+17.9,
+22.4,
+26.7,
+29.6,
+29.5,
+26.5,
+22.4,
+17.1,
+13.1
+],
+"p": [
+61.0,
+51.0,
+39.0,
+31.0,
+32.0,
+8.0,
+3.0,
+3.0,
+12.0,
+40.0,
+41.0,
+58.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Djibouti City",
+"country": "Djibouti",
+"lat": 11.59,
+"lon": 43.15,
+"continent": "Africa",
+"t": [
+24.8,
+25.2,
+26.6,
+28.3,
+30.8,
+33.4,
+34.2,
+33.6,
+32.3,
+29.0,
+26.8,
+25.3
+],
+"p": [
+35.0,
+26.0,
+28.0,
+35.0,
+24.0,
+2.0,
+5.0,
+15.0,
+11.0,
+37.0,
+40.0,
+33.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Asmara",
+"country": "Eritrea",
+"lat": 15.34,
+"lon": 38.93,
+"continent": "Africa",
+"t": [
+16.1,
+17.2,
+18.5,
+19.8,
+21.0,
+22.0,
+20.4,
+20.6,
+20.8,
+19.0,
+17.4,
+16.3
+],
+"p": [
+59.0,
+41.0,
+54.0,
+67.0,
+50.0,
+41.0,
+189.0,
+217.0,
+40.0,
+31.0,
+37.0,
+45.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Mbabane",
+"country": "Eswatini",
+"lat": -26.32,
+"lon": 31.13,
+"continent": "Africa",
+"t": [
+20.7,
+20.7,
+19.8,
+17.5,
+15.2,
+13.0,
+12.7,
+14.6,
+17.0,
+17.8,
+19.2,
+20.4
+],
+"p": [
+224.0,
+183.0,
+165.0,
+83.0,
+34.0,
+19.0,
+20.0,
+34.0,
+60.0,
+117.0,
+177.0,
+215.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Libreville",
+"country": "Gabon",
+"lat": 0.39,
+"lon": 9.45,
+"continent": "Africa",
+"t": [
+26.2,
+26.6,
+26.9,
+26.9,
+26.5,
+25.3,
+24.4,
+24.5,
+25.1,
+25.5,
+25.8,
+26.0
+],
+"p": [
+263.0,
+230.0,
+283.0,
+273.0,
+258.0,
+95.0,
+44.0,
+49.0,
+166.0,
+371.0,
+404.0,
+327.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Banjul",
+"country": "Gambia",
+"lat": 13.45,
+"lon": -16.58,
+"continent": "Africa",
+"t": [
+23.9,
+24.7,
+25.3,
+25.2,
+25.5,
+27.0,
+27.5,
+27.3,
+27.5,
+28.4,
+27.4,
+25.0
+],
+"p": [
+2.0,
+1.0,
+0.0,
+0.0,
+1.0,
+13.0,
+138.0,
+265.0,
+198.0,
+59.0,
+2.0,
+2.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Saint George's",
+"country": "Grenada",
+"lat": 12.05,
+"lon": -61.75,
+"continent": "North America",
+"t": [
+25.7,
+25.6,
+25.7,
+26.2,
+26.7,
+26.7,
+26.6,
+27.0,
+27.4,
+27.3,
+26.8,
+26.3
+],
+"p": [
+62.0,
+34.0,
+38.0,
+42.0,
+66.0,
+130.0,
+156.0,
+170.0,
+154.0,
+172.0,
+174.0,
+89.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Conakry",
+"country": "Guinea",
+"lat": 9.54,
+"lon": -13.68,
+"continent": "Africa",
+"t": [
+26.4,
+26.1,
+26.1,
+26.3,
+26.8,
+26.4,
+25.6,
+25.4,
+25.8,
+26.4,
+27.2,
+27.2
+],
+"p": [
+4.0,
+1.0,
+1.0,
+6.0,
+96.0,
+371.0,
+784.0,
+871.0,
+523.0,
+234.0,
+87.0,
+15.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Bissau",
+"country": "Guinea-Bissau",
+"lat": 11.86,
+"lon": -15.6,
+"continent": "Africa",
+"t": [
+26.2,
+27.3,
+28.2,
+28.2,
+28.4,
+28.2,
+26.9,
+26.5,
+26.9,
+27.9,
+28.1,
+26.7
+],
+"p": [
+0.0,
+1.0,
+0.0,
+0.0,
+7.0,
+93.0,
+362.0,
+460.0,
+314.0,
+150.0,
+25.0,
+2.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Astana",
+"country": "Kazakhstan",
+"lat": 51.18,
+"lon": 71.45,
+"continent": "Asia",
+"t": [
+-15.1,
+-13.9,
+-6.4,
+6.0,
+13.9,
+19.2,
+20.2,
+18.6,
+12.0,
+4.4,
+-6.0,
+-12.6
+],
+"p": [
+22.0,
+21.0,
+26.0,
+28.0,
+38.0,
+49.0,
+62.0,
+38.0,
+28.0,
+30.0,
+32.0,
+29.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "South Tarawa",
+"country": "Kiribati",
+"lat": 1.33,
+"lon": 172.98,
+"continent": "Oceania",
+"t": [
+27.1,
+27.0,
+27.0,
+27.1,
+27.3,
+27.4,
+27.3,
+27.3,
+27.5,
+27.5,
+27.5,
+27.3
+],
+"p": [
+223.0,
+165.0,
+235.0,
+216.0,
+154.0,
+150.0,
+147.0,
+122.0,
+99.0,
+100.0,
+102.0,
+196.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Bishkek",
+"country": "Kyrgyzstan",
+"lat": 42.87,
+"lon": 74.59,
+"continent": "Asia",
+"t": [
+-7.6,
+-5.6,
+0.5,
+7.0,
+11.5,
+15.9,
+18.1,
+17.1,
+12.3,
+5.5,
+-1.0,
+-5.9
+],
+"p": [
+50.0,
+67.0,
+120.0,
+176.0,
+171.0,
+144.0,
+135.0,
+106.0,
+96.0,
+84.0,
+72.0,
+55.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Vientiane",
+"country": "Laos",
+"lat": 17.97,
+"lon": 102.6,
+"continent": "Asia",
+"t": [
+22.5,
+24.5,
+27.4,
+29.2,
+28.7,
+28.5,
+28.1,
+27.7,
+27.7,
+27.0,
+25.0,
+22.4
+],
+"p": [
+12.0,
+16.0,
+39.0,
+79.0,
+272.0,
+324.0,
+382.0,
+410.0,
+304.0,
+106.0,
+23.0,
+9.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Maseru",
+"country": "Lesotho",
+"lat": -29.32,
+"lon": 27.48,
+"continent": "Africa",
+"t": [
+20.5,
+19.8,
+17.8,
+14.0,
+10.1,
+6.6,
+6.4,
+9.7,
+14.4,
+16.9,
+18.4,
+19.9
+],
+"p": [
+148.0,
+121.0,
+111.0,
+71.0,
+31.0,
+18.0,
+11.0,
+26.0,
+25.0,
+87.0,
+115.0,
+147.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Lilongwe",
+"country": "Malawi",
+"lat": -13.97,
+"lon": 33.79,
+"continent": "Africa",
+"t": [
+21.7,
+21.6,
+21.4,
+20.5,
+19.1,
+17.0,
+16.5,
+18.4,
+21.2,
+23.5,
+24.2,
+22.8
+],
+"p": [
+217.0,
+167.0,
+121.0,
+28.0,
+5.0,
+2.0,
+2.0,
+2.0,
+2.0,
+12.0,
+44.0,
+150.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Majuro",
+"country": "Marshall Islands",
+"lat": 7.09,
+"lon": 171.38,
+"continent": "Oceania",
+"t": [
+26.9,
+26.9,
+26.9,
+27.0,
+27.1,
+27.1,
+26.9,
+27.0,
+27.1,
+27.1,
+27.1,
+27.1
+],
+"p": [
+217.0,
+189.0,
+203.0,
+258.0,
+295.0,
+304.0,
+319.0,
+302.0,
+297.0,
+326.0,
+322.0,
+318.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Nouakchott",
+"country": "Mauritania",
+"lat": 18.09,
+"lon": -15.98,
+"continent": "Africa",
+"t": [
+21.2,
+22.3,
+23.3,
+23.7,
+24.9,
+26.5,
+26.5,
+27.8,
+28.9,
+28.5,
+25.7,
+22.6
+],
+"p": [
+2.0,
+1.0,
+0.0,
+0.0,
+0.0,
+0.0,
+2.0,
+14.0,
+20.0,
+7.0,
+1.0,
+4.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Port Louis",
+"country": "Mauritius",
+"lat": -20.16,
+"lon": 57.5,
+"continent": "Africa",
+"t": [
+26.0,
+26.1,
+25.8,
+25.0,
+23.4,
+21.9,
+21.1,
+21.0,
+21.4,
+22.5,
+23.9,
+25.3
+],
+"p": [
+200.0,
+182.0,
+152.0,
+79.0,
+53.0,
+30.0,
+32.0,
+34.0,
+35.0,
+35.0,
+53.0,
+109.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Chișinău",
+"country": "Moldova",
+"lat": 47.01,
+"lon": 28.86,
+"continent": "Europe",
+"t": [
+-2.0,
+-0.3,
+4.4,
+10.8,
+16.5,
+20.4,
+22.4,
+21.9,
+16.5,
+10.4,
+4.6,
+-0.5
+],
+"p": [
+39.0,
+32.0,
+39.0,
+51.0,
+58.0,
+74.0,
+62.0,
+52.0,
+50.0,
+43.0,
+41.0,
+40.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Monaco",
+"country": "Monaco",
+"lat": 43.74,
+"lon": 7.42,
+"continent": "Europe",
+"t": [
+8.4,
+8.3,
+10.2,
+12.3,
+15.9,
+19.6,
+22.2,
+22.6,
+19.5,
+16.0,
+12.2,
+9.5
+],
+"p": [
+73.0,
+62.0,
+66.0,
+79.0,
+58.0,
+45.0,
+25.0,
+26.0,
+70.0,
+107.0,
+133.0,
+91.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Podgorica",
+"country": "Montenegro",
+"lat": 42.44,
+"lon": 19.26,
+"continent": "Europe",
+"t": [
+3.0,
+4.2,
+7.6,
+11.6,
+16.1,
+20.2,
+22.6,
+22.9,
+18.0,
+13.4,
+8.6,
+4.3
+],
+"p": [
+184.0,
+199.0,
+193.0,
+162.0,
+125.0,
+70.0,
+45.0,
+44.0,
+167.0,
+216.0,
+290.0,
+274.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Rabat",
+"country": "Morocco",
+"lat": 34.01,
+"lon": -6.83,
+"continent": "Africa",
+"t": [
+12.9,
+13.6,
+15.4,
+16.7,
+19.2,
+21.7,
+23.5,
+24.0,
+22.6,
+20.4,
+16.6,
+14.1
+],
+"p": [
+62.0,
+51.0,
+51.0,
+41.0,
+27.0,
+7.0,
+2.0,
+2.0,
+17.0,
+48.0,
+73.0,
+61.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Maputo",
+"country": "Mozambique",
+"lat": -25.97,
+"lon": 32.58,
+"continent": "Africa",
+"t": [
+25.9,
+26.1,
+25.5,
+23.6,
+21.7,
+19.8,
+19.3,
+20.5,
+22.1,
+22.8,
+24.1,
+25.3
+],
+"p": [
+122.0,
+101.0,
+80.0,
+47.0,
+26.0,
+15.0,
+14.0,
+16.0,
+34.0,
+56.0,
+96.0,
+109.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Naypyidaw",
+"country": "Myanmar",
+"lat": 19.75,
+"lon": 96.13,
+"continent": "Asia",
+"t": [
+20.6,
+22.9,
+27.1,
+30.3,
+29.2,
+27.1,
+26.5,
+26.5,
+26.9,
+26.8,
+24.9,
+21.7
+],
+"p": [
+10.0,
+3.0,
+7.0,
+24.0,
+159.0,
+279.0,
+306.0,
+300.0,
+220.0,
+122.0,
+28.0,
+9.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Yaren",
+"country": "Nauru",
+"lat": -0.55,
+"lon": 166.93,
+"continent": "Oceania",
+"t": [
+27.3,
+27.3,
+27.2,
+27.2,
+27.5,
+27.5,
+27.2,
+27.2,
+27.3,
+27.4,
+27.5,
+27.4
+],
+"p": [
+202.0,
+142.0,
+216.0,
+212.0,
+149.0,
+149.0,
+155.0,
+147.0,
+131.0,
+127.0,
+140.0,
+245.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Niamey",
+"country": "Niger",
+"lat": 13.51,
+"lon": 2.11,
+"continent": "Africa",
+"t": [
+23.7,
+26.7,
+30.8,
+33.9,
+34.3,
+32.3,
+29.6,
+28.1,
+29.5,
+31.0,
+27.9,
+24.6
+],
+"p": [
+0.0,
+0.0,
+1.0,
+2.0,
+10.0,
+24.0,
+66.0,
+127.0,
+48.0,
+10.0,
+0.0,
+0.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Skopje",
+"country": "North Macedonia",
+"lat": 42.0,
+"lon": 21.43,
+"continent": "Europe",
+"t": [
+1.5,
+3.7,
+7.7,
+12.4,
+17.4,
+21.8,
+24.2,
+24.0,
+18.9,
+13.3,
+7.5,
+2.7
+],
+"p": [
+50.0,
+48.0,
+61.0,
+62.0,
+54.0,
+42.0,
+28.0,
+27.0,
+36.0,
+54.0,
+57.0,
+64.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Basseterre",
+"country": "Saint Kitts and Nevis",
+"lat": 17.3,
+"lon": -62.73,
+"continent": "North America",
+"t": [
+25.0,
+24.8,
+24.8,
+25.4,
+26.2,
+26.8,
+27.0,
+27.2,
+27.3,
+27.0,
+26.4,
+25.7
+],
+"p": [
+42.0,
+32.0,
+31.0,
+44.0,
+73.0,
+59.0,
+86.0,
+103.0,
+130.0,
+137.0,
+117.0,
+66.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "San Marino",
+"country": "San Marino",
+"lat": 43.94,
+"lon": 12.45,
+"continent": "Europe",
+"t": [
+6.0,
+6.6,
+9.6,
+12.9,
+17.5,
+22.0,
+24.4,
+24.2,
+19.9,
+15.6,
+11.0,
+7.0
+],
+"p": [
+64.0,
+73.0,
+69.0,
+75.0,
+68.0,
+52.0,
+41.0,
+51.0,
+79.0,
+88.0,
+96.0,
+86.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Victoria",
+"country": "Seychelles",
+"lat": -4.62,
+"lon": 55.45,
+"continent": "Africa",
+"t": [
+26.5,
+27.0,
+27.4,
+27.6,
+27.3,
+26.2,
+25.3,
+25.3,
+25.8,
+26.2,
+26.4,
+26.4
+],
+"p": [
+237.0,
+133.0,
+119.0,
+121.0,
+152.0,
+98.0,
+68.0,
+79.0,
+133.0,
+133.0,
+156.0,
+216.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Bratislava",
+"country": "Slovakia",
+"lat": 48.15,
+"lon": 17.11,
+"continent": "Europe",
+"t": [
+0.1,
+1.8,
+5.9,
+11.3,
+15.8,
+19.5,
+21.4,
+21.1,
+16.0,
+10.6,
+5.7,
+1.0
+],
+"p": [
+40.0,
+38.0,
+47.0,
+48.0,
+73.0,
+77.0,
+82.0,
+71.0,
+71.0,
+51.0,
+50.0,
+45.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Pretoria",
+"country": "South Africa",
+"lat": -25.74,
+"lon": 28.19,
+"continent": "Africa",
+"t": [
+22.2,
+22.1,
+20.6,
+17.6,
+14.6,
+11.7,
+11.5,
+14.6,
+18.8,
+20.5,
+21.0,
+21.8
+],
+"p": [
+109.0,
+98.0,
+88.0,
+41.0,
+17.0,
+8.0,
+4.0,
+8.0,
+18.0,
+66.0,
+94.0,
+119.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Juba",
+"country": "South Sudan",
+"lat": 4.85,
+"lon": 31.58,
+"continent": "Africa",
+"t": [
+29.5,
+30.8,
+30.7,
+29.0,
+27.5,
+26.5,
+25.6,
+25.4,
+25.9,
+26.1,
+26.9,
+28.5
+],
+"p": [
+4.0,
+7.0,
+32.0,
+103.0,
+127.0,
+117.0,
+134.0,
+142.0,
+120.0,
+179.0,
+76.0,
+10.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Paramaribo",
+"country": "Suriname",
+"lat": 5.87,
+"lon": -55.17,
+"continent": "South America",
+"t": [
+25.8,
+25.9,
+26.2,
+26.5,
+26.4,
+26.2,
+26.3,
+26.8,
+27.3,
+27.4,
+27.0,
+26.2
+],
+"p": [
+121.0,
+94.0,
+89.0,
+158.0,
+268.0,
+293.0,
+222.0,
+136.0,
+71.0,
+77.0,
+123.0,
+150.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Bern",
+"country": "Switzerland",
+"lat": 46.95,
+"lon": 7.45,
+"continent": "Europe",
+"t": [
+1.1,
+2.0,
+5.9,
+9.5,
+13.6,
+17.1,
+19.0,
+18.5,
+14.3,
+10.0,
+4.9,
+1.8
+],
+"p": [
+86.0,
+78.0,
+89.0,
+95.0,
+124.0,
+111.0,
+109.0,
+106.0,
+93.0,
+88.0,
+95.0,
+99.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Dushanbe",
+"country": "Tajikistan",
+"lat": 38.54,
+"lon": 68.78,
+"continent": "Asia",
+"t": [
+-1.2,
+0.8,
+6.5,
+12.6,
+17.0,
+21.0,
+23.9,
+23.1,
+18.7,
+12.0,
+5.7,
+0.5
+],
+"p": [
+86.0,
+116.0,
+141.0,
+145.0,
+124.0,
+41.0,
+14.0,
+6.0,
+12.0,
+34.0,
+71.0,
+76.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Dodoma",
+"country": "Tanzania",
+"lat": -6.17,
+"lon": 35.74,
+"continent": "Africa",
+"t": [
+24.0,
+24.1,
+24.0,
+23.5,
+22.9,
+21.5,
+20.6,
+21.4,
+22.8,
+24.2,
+25.1,
+24.7
+],
+"p": [
+111.0,
+88.0,
+92.0,
+48.0,
+8.0,
+1.0,
+1.0,
+1.0,
+1.0,
+5.0,
+27.0,
+85.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Lomé",
+"country": "Togo",
+"lat": 6.13,
+"lon": 1.22,
+"continent": "Africa",
+"t": [
+27.2,
+28.2,
+28.4,
+28.3,
+27.6,
+26.3,
+25.3,
+24.8,
+25.5,
+26.4,
+27.3,
+27.4
+],
+"p": [
+28.0,
+40.0,
+62.0,
+86.0,
+160.0,
+188.0,
+111.0,
+77.0,
+129.0,
+141.0,
+74.0,
+37.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Nuku'alofa",
+"country": "Tonga",
+"lat": -21.14,
+"lon": -175.2,
+"continent": "Oceania",
+"t": [
+25.8,
+26.3,
+26.2,
+25.5,
+24.1,
+23.3,
+22.3,
+22.0,
+22.2,
+22.9,
+24.0,
+25.1
+],
+"p": [
+208.0,
+214.0,
+240.0,
+176.0,
+110.0,
+116.0,
+103.0,
+118.0,
+110.0,
+103.0,
+107.0,
+118.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Port of Spain",
+"country": "Trinidad and Tobago",
+"lat": 10.67,
+"lon": -61.52,
+"continent": "North America",
+"t": [
+25.4,
+25.3,
+25.6,
+26.1,
+26.5,
+26.3,
+26.2,
+26.6,
+27.1,
+26.9,
+26.4,
+25.8
+],
+"p": [
+60.0,
+33.0,
+30.0,
+32.0,
+57.0,
+116.0,
+139.0,
+147.0,
+112.0,
+122.0,
+137.0,
+98.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Ashgabat",
+"country": "Turkmenistan",
+"lat": 37.95,
+"lon": 58.38,
+"continent": "Asia",
+"t": [
+4.2,
+5.9,
+11.3,
+17.5,
+23.7,
+29.2,
+31.6,
+29.9,
+24.5,
+17.4,
+10.1,
+5.4
+],
+"p": [
+33.0,
+48.0,
+65.0,
+49.0,
+25.0,
+5.0,
+2.0,
+2.0,
+3.0,
+12.0,
+27.0,
+25.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Funafuti",
+"country": "Tuvalu",
+"lat": -8.52,
+"lon": 179.19,
+"continent": "Oceania",
+"t": [
+27.4,
+27.3,
+27.3,
+27.4,
+27.4,
+27.4,
+27.2,
+27.0,
+27.2,
+27.3,
+27.4,
+27.5
+],
+"p": [
+367.0,
+367.0,
+310.0,
+262.0,
+250.0,
+215.0,
+217.0,
+228.0,
+192.0,
+216.0,
+225.0,
+310.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Abu Dhabi",
+"country": "UAE",
+"lat": 24.45,
+"lon": 54.4,
+"continent": "Asia",
+"t": [
+19.6,
+20.6,
+23.1,
+27.2,
+31.2,
+33.2,
+35.0,
+35.4,
+33.2,
+30.1,
+25.9,
+21.8
+],
+"p": [
+10.0,
+10.0,
+14.0,
+4.0,
+0.0,
+0.0,
+1.0,
+1.0,
+0.0,
+1.0,
+3.0,
+6.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Port-Vila",
+"country": "Vanuatu",
+"lat": -17.74,
+"lon": 168.31,
+"continent": "Oceania",
+"t": [
+26.7,
+27.0,
+26.9,
+26.3,
+25.4,
+24.6,
+23.7,
+23.5,
+23.8,
+24.4,
+25.3,
+26.1
+],
+"p": [
+198.0,
+211.0,
+248.0,
+221.0,
+154.0,
+115.0,
+74.0,
+64.0,
+83.0,
+94.0,
+90.0,
+142.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Sana'a",
+"country": "Yemen",
+"lat": 15.35,
+"lon": 44.21,
+"continent": "Asia",
+"t": [
+14.6,
+16.2,
+17.5,
+18.6,
+20.6,
+21.8,
+21.0,
+20.1,
+20.3,
+17.3,
+15.3,
+14.3
+],
+"p": [
+9.0,
+8.0,
+24.0,
+48.0,
+44.0,
+19.0,
+62.0,
+117.0,
+24.0,
+11.0,
+6.0,
+4.0
+],
+"tier": "hard",
+"capital": true
+},
+{
+"name": "Ngerulmud",
+"country": "Palau",
+"lat": 7.5,
+"lon": 134.62,
+"continent": "Oceania",
+"t": [
+26.9,
+26.7,
+26.9,
+27.2,
+27.4,
+27.1,
+27.0,
+27.1,
+27.2,
+27.2,
+27.3,
+27.2
+],
+"p": [
+235.0,
+205.0,
+164.0,
+185.0,
+280.0,
+350.0,
+348.0,
+288.0,
+280.0,
+264.0,
+265.0,
+278.0
+],
+"tier": "hard",
+"capital": true
 }
 ]
 }

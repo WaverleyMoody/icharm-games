@@ -1,0 +1,13 @@
+name,country,lat,lon,continent,state,tier,capital
+Andorra la Vella,Andorra,42.51,1.52,Europe,,hard,yes
+Thimphu,Bhutan,27.47,89.64,Asia,,hard,yes
+Moroni,Comoros,-11.70,43.26,Africa,,hard,yes
+Roseau,Dominica,15.30,-61.39,North America,,hard,yes
+Malabo,Equatorial Guinea,3.75,8.78,Africa,,hard,yes
+Vaduz,Liechtenstein,47.14,9.52,Europe,,hard,yes
+Palikir,Micronesia,6.92,158.16,Oceania,,hard,yes
+Castries,Saint Lucia,14.00,-61.01,North America,,hard,yes
+Kingstown,Saint Vincent and the Grenadines,13.16,-61.23,North America,,hard,yes
+São Tomé,Sao Tome and Principe,0.34,6.73,Africa,,hard,yes
+Honiara,Solomon Islands,-9.43,159.95,Oceania,,hard,yes
+Dili,Timor-Leste,-8.56,125.57,Asia,,hard,yes

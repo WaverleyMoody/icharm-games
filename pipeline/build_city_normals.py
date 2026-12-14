@@ -90,6 +90,8 @@ def main():
             rec["state"] = c["state"]
         if c.get("tier"):  # "easy" = in the Easy pool (answers and guess list); "hard" = Hard only
             rec["tier"] = c["tier"]
+        if c.get("capital") == "yes":  # national capital; used by the Capitals pool
+            rec["capital"] = True
         out.append(rec)
 
     OUT_JSON.write_text(json.dumps({

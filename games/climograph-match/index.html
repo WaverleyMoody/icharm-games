@@ -30,8 +30,22 @@
 header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
 h1{font-weight:700;font-size:44px;line-height:1.05;margin:6px 0 0;text-wrap:balance}
 .sub{color:var(--muted);font-size:14px;margin-top:6px}
-.modes{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.seg{display:flex;gap:6px;padding-right:12px;margin-right:6px;border-right:1px solid var(--line)}
+.modes{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end}
+/* City pool dropdown, styled like the iCHARM platform's Select (label above, check on the chosen item) */
+.field{display:flex;flex-direction:column;gap:8px;margin-right:6px}
+.flabel{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink)}
+.flabel svg{width:16px;height:16px}
+.dd{position:relative}
+.dd-btn{display:flex;align-items:center;justify-content:space-between;gap:16px;min-width:180px;padding:8px 12px}
+.dd-btn svg{width:16px;height:16px;color:var(--muted);transition:transform .15s}
+.dd-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.dd-menu{position:absolute;top:calc(100% + 6px);left:0;min-width:100%;margin:0;padding:6px;list-style:none;z-index:30;
+  background:var(--surface-2);border:1px solid var(--input);border-radius:var(--radius-sm);box-shadow:0 16px 40px rgba(0,0,0,.55);outline:none}
+.dd-menu[hidden]{display:none}
+.dd-menu li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 10px;border-radius:6px;font-size:14px;cursor:pointer;white-space:nowrap}
+.dd-menu li.hi{background:var(--muted-bg)}
+.dd-menu li svg{width:16px;height:16px;color:var(--muted);visibility:hidden}
+.dd-menu li[aria-selected="true"] svg{visibility:visible}
 .ghosticon{display:inline-flex;align-items:center;gap:6px;background:transparent}
 .ghosticon svg{width:16px;height:16px}
 /* Spotlight tour */
@@ -165,11 +179,14 @@ footer{font-size:12px;color:var(--muted);max-width:65ch}
       <div class="sub" id="sub">iCHARM daily climate puzzle</div>
     </div>
     <div class="modes">
-      <div class="seg" role="group" aria-label="Difficulty">
-        <button id="dEasy" class="on" title="150 well-known cities">Easy</button>
-        <button id="dHard" title="Every city in the game">Hard</button>
+      <div class="field">
+        <span class="flabel" id="poolLbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Cities</span>
+        <div class="dd">
+          <button id="poolBtn" class="dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="poolLbl poolBtn"><span id="poolVal">Easy</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <ul class="dd-menu" id="poolMenu" role="listbox" aria-labelledby="poolLbl" tabindex="-1" hidden></ul>
+        </div>
       </div>
-      <button id="mDaily" class="on">Daily</button>
+      <button id="mDaily" class="on" title="Daily puzzles: Easy or Hard">Daily</button>
       <button id="mPractice">Practice</button>
       <button id="howTo" class="ghosticon" aria-label="How to play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>How to play</button>
     </div>
@@ -322,15 +339,23 @@ const proxEmoji=p=>p===100?"🟩":p>=85?"🟨":p>=60?"🟧":"🟥";
 let units="C", mode="daily", S, overlay=null;
 // Difficulty. Easy: answers AND the guess list come from the 150 "easy" cities. Hard: every city.
 // Hard keeps the original storage keys, so earlier daily progress and stats carry over to Hard.
-let diff=store.get("cm-diff")==="hard"?"hard":"easy", POOL=[];
-const DIFF=()=>diff==="hard"?"Hard":"Easy";
+// City pools. Easy and Hard each have a daily puzzle; US Only and Capital Cities always play in Practice.
+const POOLS={easy:"Easy",hard:"Hard",us:"US Only",capitals:"Capital Cities"};
+const POOL_TIPS={easy:"150 well-known cities",hard:"Every city in the game",us:"US cities only",capitals:"National capitals"};
+let diff=POOLS[store.get("cm-diff")]?store.get("cm-diff"):"easy", POOL=[];
+const DIFF=()=>POOLS[diff];
+const practiceOnly=()=>diff==="us"||diff==="capitals";
+// Hard keeps the original storage keys, so earlier daily progress and stats carry over to Hard.
 const dailyKey=()=>diff==="hard"?"cm-daily-v2":"cm-daily-easy";
 const statsKey=()=>diff==="hard"?"cm-stats":"cm-stats-easy";
-function setPool(){POOL=diff==="hard"?C.map((_,i)=>i):C.map((_,i)=>i).filter(i=>C[i].tier==="easy")}
+function setPool(){
+  const all=C.map((_,i)=>i);
+  POOL=diff==="hard"?all:diff==="capitals"?all.filter(i=>C[i].capital):diff==="us"?all.filter(i=>C[i].country==="USA"):all.filter(i=>C[i].tier==="easy");
+}
 
 function fresh(idx){return{idx,guesses:[],done:false,won:false}}
 function load(){
-  setPool();
+  setPool();if(practiceOnly())mode="practice";
   if(mode==="daily"){const sv=store.get(dailyKey());S=(sv&&sv.day===dayNum)?sv.s:fresh(dailyFor())}
   else S=fresh(randIdx());
   overlay=S.guesses.length?S.guesses[S.guesses.length-1]:null; render();
@@ -589,7 +614,7 @@ function updateCardPreview(){if(S.done)cardBlob()}
 // ---- Spotlight tour: dims the page and highlights the real parts of the game, one stop at a time ----
 const TOUR=[
   {t:()=>[document.querySelector("header h1")],title:"Guess the city from its climate",
-   body:"<p>Each puzzle hides a real city. Your only clue is its <b>climograph</b>, a chart of its average weather through the year.</p><p>You have <b>6 guesses</b>. A new city appears every day, or play unlimited rounds in <b>Practice</b>.</p><p><b>Easy</b> uses 150 well-known cities. <b>Hard</b> uses every city in the game.</p>"},
+   body:"<p>Each puzzle hides a real city. Your only clue is its <b>climograph</b>, a chart of its average weather through the year.</p><p>You have <b>6 guesses</b>. A new city appears every day, or play unlimited rounds in <b>Practice</b>.</p><p>Pick cities from the <b>Cities</b> menu. <b>Easy</b> uses 150 well-known cities and <b>Hard</b> uses every city; each has its own daily puzzle. <b>US Only</b> and <b>Capital Cities</b> are Practice only.</p>"},
   {t:()=>[$("chart").closest("section")],title:"Read the climograph",
    body:"<p><b>Blue bars</b> are monthly rain and snow. The <b>coral line</b> is temperature.</p><ul><li>Warmest in July? Northern Hemisphere. Warmest in January? Southern.</li><li>A nearly flat line means the tropics.</li><li>Months with almost no rain point to a desert or a dry season.</li></ul>"},
   {t:()=>[$("form").closest("section")],title:"Make a guess",
@@ -689,7 +714,8 @@ $("tour").addEventListener("keydown",e=>{
 
 function render(){
   $("sub").textContent=mode==="daily"?`iCHARM daily climate puzzle · ${DIFF()} #${dayNum}`:`Practice · ${DIFF()} · unlimited random cities`;
-  $("dEasy").className=diff==="easy"?"on":"";$("dHard").className=diff==="hard"?"on":"";
+  $("poolVal").textContent=DIFF();$("poolBtn").title=POOL_TIPS[diff];
+  $("poolMenu").querySelectorAll("li").forEach(li=>li.setAttribute("aria-selected",li.dataset.v===diff));
   $("mDaily").className=mode==="daily"?"on":"";$("mPractice").className=mode==="practice"?"on":"";
   $("uC").className=units==="C"?"on":"";$("uF").className=units==="F"?"on":"";
   drawChart();drawHint();drawRows();drawMap();drawResult();
@@ -701,9 +727,10 @@ function finish(won){
     if(st.last!==dayNum){st.played++;st.dist=st.dist||Array(MAXG).fill(0);if(won){st.wins++;st.dist[S.guesses.length-1]++;st.streak=st.last===dayNum-1?st.streak+1:1;st.best=Math.max(st.best,st.streak)}else st.streak=0;st.last=dayNum;store.set(statsKey(),st)}}
 }
 
-function submit(name){
+// Pass idx when the city is known (dropdown pick), since two cities can share a name (Victoria, Canada / Seychelles).
+function submit(name,idx){
   if(S.done)return;
-  const q=name.trim().toLowerCase(), j=POOL.find(k=>C[k].name.toLowerCase()===q), i=j===undefined?-1:j;
+  const q=name.trim().toLowerCase(), j=idx!==undefined?idx:POOL.find(k=>C[k].name.toLowerCase()===q), i=j===undefined?-1:j;
   if(i<0){$("msg").textContent=`Pick a city from the list, or press Browse to see all ${POOL.length}.`;return}
   if(S.guesses.includes(i)){$("msg").textContent=`You already guessed ${C[i].name}.`;return}
   $("msg").textContent="";S.guesses.push(i);overlay=i;
@@ -733,7 +760,7 @@ function showSugg(){
     if(c.state&&c.state!==lastS){h+=`<li class="hdr state">${stName(c)}</li>`;lastS=c.state}
     h+=`<li role="option" class="opt${c.state?" instate":""}" aria-selected="${k===sel}" data-i="${i}" data-k="${k}">${c.name}${c.state&&c.state!=="DC"?`<span class="st">, ${c.state}</span>`:""}</li>`});
   u.innerHTML=h;u.style.display="block";u.scrollTop=0;if(sel>0){const o=u.querySelector(`li.opt[data-k="${sel}"]`);u.scrollTop=o.offsetTop-u.clientHeight/2}$("browse").setAttribute("aria-expanded","true");
-  u.querySelectorAll("li.opt").forEach(li=>li.onmousedown=e=>{e.preventDefault();submit(C[+li.dataset.i].name)});
+  u.querySelectorAll("li.opt").forEach(li=>li.onmousedown=e=>{e.preventDefault();submit(C[+li.dataset.i].name,+li.dataset.i)});
 }
 function toggleBrowse(){if($("sugg").style.display==="block")hideSugg();else{showSugg();$("guess").focus()}}
 function hideSugg(){$("sugg").style.display="none";matches=[];$("browse").setAttribute("aria-expanded","false")}
@@ -747,12 +774,36 @@ $("guess").addEventListener("keydown",e=>{
     $("sugg").querySelectorAll("li.opt").forEach(li=>{const on=+li.dataset.k===sel;li.setAttribute("aria-selected",on);if(on)li.scrollIntoView({block:"nearest"})})}
   if(e.key==="Escape")hideSugg();
 });
-$("form").addEventListener("submit",e=>{e.preventDefault();if(matches.length)submit(C[matches[sel]].name);else submit($("guess").value)});
+$("form").addEventListener("submit",e=>{e.preventDefault();if(matches.length)submit(C[matches[sel]].name,matches[sel]);else submit($("guess").value)});
 
 function setDiff(d){if(d===diff)return;diff=d;store.set("cm-diff",d);$("msg").textContent="";hideSugg();load()}
-$("dEasy").onclick=()=>setDiff("easy");
-$("dHard").onclick=()=>setDiff("hard");
-$("mDaily").onclick=()=>{mode="daily";load()};
+// US Only and Capital Cities have no daily, so pressing Daily from one of them switches to Easy.
+$("mDaily").onclick=()=>{mode="daily";if(practiceOnly()){diff="easy";store.set("cm-diff","easy");$("msg").textContent="";hideSugg()}load()};
+// ---- City pool dropdown ----
+(()=>{
+  const btn=$("poolBtn"), menu=$("poolMenu"), keys=Object.keys(POOLS);
+  const check='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  menu.innerHTML=keys.map(k=>`<li role="option" id="pool-${k}" data-v="${k}" title="${POOL_TIPS[k]}${k==="us"||k==="capitals"?" · Practice only":""}" aria-selected="${k===diff}">${POOLS[k]}${check}</li>`).join("");
+  const items=[...menu.children]; let hi=0;
+  const mark=i=>{hi=(i+items.length)%items.length;items.forEach((li,j)=>li.classList.toggle("hi",j===hi));menu.setAttribute("aria-activedescendant",items[hi].id)};
+  const open=()=>{menu.hidden=false;btn.setAttribute("aria-expanded","true");mark(keys.indexOf(diff));menu.focus()};
+  const close=(refocus=true)=>{menu.hidden=true;btn.setAttribute("aria-expanded","false");if(refocus)btn.focus()};
+  const pick=i=>{close();setDiff(keys[i])};
+  btn.onclick=()=>menu.hidden?open():close();
+  btn.onkeydown=e=>{if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();open()}};
+  items.forEach((li,i)=>{li.onmousemove=()=>mark(i);li.onmousedown=e=>{e.preventDefault();pick(i)}});
+  menu.onkeydown=e=>{
+    if(e.key==="ArrowDown"){e.preventDefault();mark(hi+1)}
+    else if(e.key==="ArrowUp"){e.preventDefault();mark(hi-1)}
+    else if(e.key==="Home"){e.preventDefault();mark(0)}
+    else if(e.key==="End"){e.preventDefault();mark(items.length-1)}
+    else if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(hi)}
+    else if(e.key==="Escape"){e.preventDefault();close()}
+    else if(e.key==="Tab")close(false);
+  };
+  btn.onmousedown=e=>{if(!menu.hidden)e.preventDefault()};  // keep focus in the menu so the click below closes it
+  menu.onblur=e=>{if(!menu.hidden&&e.relatedTarget!==btn)close(false)};
+})();
 $("mPractice").onclick=()=>{mode="practice";load()};
 $("next").onclick=()=>load();
 $("uC").onclick=()=>{units="C";render()};

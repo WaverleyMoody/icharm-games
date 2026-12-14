@@ -26,7 +26,8 @@ index.html                    Landing page listing the games
 assets/icharm-theme.css       Shared iCHARM look (tokens, nav, buttons, cards); every page links it
 games/<game>/index.html       One page per game; links the shared theme, adds game-specific CSS
 data/cities.json              Shared city list + monthly climate normals
-pipeline/cities.csv           The 391 cities (name, country, lat, lon, continent, state); add new ones at the end
+pipeline/cities.csv           The 453 cities (name, country, lat, lon, continent, state, tier, capital); add new ones at the end
+pipeline/held_out_capitals.csv  12 capitals left out because ERA5 misrepresents them (mountain or island grid cells); move a row back into cities.csv to restore it
 pipeline/download_era5.py     Downloads the ERA5 monthly t2m + tp file from Copernicus
 pipeline/build_city_normals.py  Rebuilds data/cities.json from ERA5
 ```
