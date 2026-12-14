@@ -46,6 +46,20 @@ h1{font-weight:700;font-size:44px;line-height:1.05;margin:6px 0 0;text-wrap:bala
 .dd-menu li.hi{background:var(--muted-bg)}
 .dd-menu li svg{width:16px;height:16px;color:var(--muted);visibility:hidden}
 .dd-menu li[aria-selected="true"] svg{visibility:visible}
+/* Wide screens: the header uses the same two columns as the panels below, so the controls
+   line up with the guesses card and the dropdown stretches to fill what the buttons leave. */
+@media (min-width:1000px){
+  header{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;align-items:end}
+  .modes{flex-wrap:nowrap}
+  .field{flex:1;min-width:0;margin-right:0}
+  .dd-btn{min-width:0;width:100%}
+  .modes>button{white-space:nowrap}
+}
+/* Between 1000 and 1180px the right column is too narrow for every label, so How to play shows its icon only. */
+@media (min-width:1000px) and (max-width:1179px){
+  #howTo .lbl{display:none}
+  #howTo{padding:7px 10px}
+}
 .ghosticon{display:inline-flex;align-items:center;gap:6px;background:transparent}
 .ghosticon svg{width:16px;height:16px}
 /* Spotlight tour */
@@ -188,7 +202,7 @@ footer{font-size:12px;color:var(--muted);max-width:65ch}
       </div>
       <button id="mDaily" class="on" title="Daily puzzles: Easy or Hard">Daily</button>
       <button id="mPractice">Practice</button>
-      <button id="howTo" class="ghosticon" aria-label="How to play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>How to play</button>
+      <button id="howTo" class="ghosticon" aria-label="How to play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span class="lbl">How to play</span></button>
     </div>
   </header>
 
@@ -787,11 +801,11 @@ $("mDaily").onclick=()=>{mode="daily";if(practiceOnly()){diff="easy";store.set("
   const items=[...menu.children]; let hi=0;
   const mark=i=>{hi=(i+items.length)%items.length;items.forEach((li,j)=>li.classList.toggle("hi",j===hi));menu.setAttribute("aria-activedescendant",items[hi].id)};
   const open=()=>{menu.hidden=false;btn.setAttribute("aria-expanded","true");mark(keys.indexOf(diff));menu.focus()};
-  const close=(refocus=true)=>{menu.hidden=true;btn.setAttribute("aria-expanded","false");if(refocus)btn.focus()};
-  const pick=i=>{close();setDiff(keys[i])};
+  const close=(refocus=true,ring=true)=>{menu.hidden=true;btn.setAttribute("aria-expanded","false");if(refocus)btn.focus({focusVisible:ring})};
+  const pick=(i,ring=true)=>{close(true,ring);setDiff(keys[i])};
   btn.onclick=()=>menu.hidden?open():close();
   btn.onkeydown=e=>{if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();open()}};
-  items.forEach((li,i)=>{li.onmousemove=()=>mark(i);li.onmousedown=e=>{e.preventDefault();pick(i)}});
+  items.forEach((li,i)=>{li.onmousemove=()=>mark(i);li.onmousedown=e=>{e.preventDefault();pick(i,false)}});
   menu.onkeydown=e=>{
     if(e.key==="ArrowDown"){e.preventDefault();mark(hi+1)}
     else if(e.key==="ArrowUp"){e.preventDefault();mark(hi-1)}
