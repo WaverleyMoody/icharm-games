@@ -254,7 +254,7 @@ footer{font-size:12px;color:var(--muted);max-width:65ch}
         <span id="copied"></span>
       </div>
       <div class="tally" id="tally"></div>
-      <div class="dist" id="dist" aria-label="Guess distribution"></div>
+      <div class="dist" id="dist" aria-label="Your Guess Distribution"></div>
       <div class="nextdaily" id="nextDaily" aria-live="off"></div>
     </div>
   </section>
@@ -545,7 +545,7 @@ function drawDist(st){
   const rows=[...d.map((v,i)=>({lab:String(i+1),v,today:S.won&&S.guesses.length===i+1})),{lab:"X",v:lost,today:!S.won}];
   const max=Math.max(1,...rows.map(r=>r.v));
   const untracked=(st.wins||0)-counted;
-  $("dist").innerHTML=`<h3>Guess distribution</h3>`+rows.map(r=>
+  $("dist").innerHTML=`<h3>Your Guess Distribution</h3>`+rows.map(r=>
     `<div class="dr${r.today?" today":""}"><span>${r.lab}</span><span class="bar" style="width:${Math.max(7,100*r.v/max)}%">${r.v}</span></div>`).join("")+
     (untracked>0?`<div class="note">${untracked} earlier ${untracked===1?"win was":"wins were"} played before this chart existed.</div>`:"");
 }
